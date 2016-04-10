@@ -1,5 +1,3 @@
-# Current Feature Support
-
 A (fairly) complete list of the functionality that vm-bhyve currently supports. Unless noted, all features are available for all types of guest.
 
  - FreeBSD guests (including FreeBSD based software like pfSense)
