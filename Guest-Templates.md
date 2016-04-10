@@ -1,0 +1,106 @@
+This file lists guests that have been tested and shows the configuration options
+used to allow the installer and guest to boot. The goal is to build up a list
+of configurations that people can use in their own templates. In the majority
+of cases, guests have been tested using their default install options.
+
+If you have successfully used a guest operating system not already listed here, 
+please let me know so the list can be updated.
+
+Please note I have left the network & disk settings out of these examples as
+the format is identical for all guests. See the network or disk examples pages
+for various configurations that can be used.
+
+All guests require cpu and memory options, which are very simple - 
+
+    cpu=1
+    memory=512M
+
+If you are running `vm-bhyve-0.11` or newer, the grub guests no longer
+need the `boot` command, so that option can be removed from the guest 
+configuration file for both install & run.
+
+In `vm-bhyve-0.12.5`, the partition option is not needed for any `grub-bhyve` guests
+if partition 1 is correct.
+
+For a full list of the available configuration options, along with a description
+of each, please see the man page or `config.sample` in the sample-templates directory.
+
+### FreeBSD / pfSense
+
+This configuration file should support all verions of FreeBSD.
+For pfSense I used the embedded kernel option which seems to work perfectly.
+
+    guest="freebsd"
+    loader="bhyveload"
+
+### Windows
+
+I would recommand using at least 1G memory for Windows, and the disk
+emulation needs to be ahci-hd.
+
+    guest="windows"
+    uefi="yes"
+    disk0_type="ahci-hd"
+
+### NetBSD
+
+    guest="generic"
+    loader="grub"
+    grub_install0="knetbsd -h -r cd0a /netbsd"
+    grub_install1="boot"
+    grub_run0="knetbsd -h -r ld0a (hd0,msdos1)/netbsd"
+    grub_run1="boot"
+
+### OpenBSD 5.9 amd64
+
+Please note that the OpenBSD installer has the version number and CPU
+architecture specified. i386 is reported to work, and other versions 
+should work fine as long as the install grub command is updated as required.
+
+    guest="generic"
+    loader="grub"
+    grub_install0="kopenbsd -h com0 /5.9/amd64/bsd.rd"
+    grub_run1="boot"
+    grub_run_partition="openbsd1"
+    grub_run0="kopenbsd -h com0 -r sd0a /bsd"
+    grub_run1="boot"
+
+### Alpine Linux
+
+    guest="linux"
+    loader="grub"
+    grub_install0="linux /boot/grsec initrd=/boot/initramfs-grsec alpine_dev=cdrom:iso9660 modules=loop,squashfs,sd-mod,usb-storage,sr-mod"
+    grub_install1="initrd /boot/initramfs-grsec"
+    grub_install2="boot"
+    grub_run_partition="msdos1"
+    grub_run0="linux /boot/vmlinuz-grsec root=/dev/vda3 modules=ext4"
+    grub_run1="initrd /boot/initramfs-grsec"
+    grub_run2="boot"
+
+### CentOS 6 (LVM)
+
+    guest="linux"
+    loader="grub"
+    grub_install0="linux /isolinux/vmlinuz"
+    grub_install1="initrd /isolinux/initrd.img"
+    grub_install2="boot"
+    grub_run_partition="msdos1"
+    grub_run0="linux /vmlinuz-2.6.32-573.el6.x86_64 root=/dev/mapper/VolGroup-lv_root"
+    grub_run1="initrd /initramfs-2.6.32-573.el6.x86_64.img"
+    grub_run2="boot"
+
+### CentOS 7
+
+    guest="linux"
+    loader="grub"
+    grub_install0="linux /isolinux/vmlinuz"
+    grub_install1="initrd /isolinux/initrd.img"
+    grub_install2="boot"
+    grub_run_partition="msdos1"
+    grub_run_dir="/grub2"
+
+### Debian & Ubuntu
+
+    guest="linux"
+    loader="grub"
+    grub_run_partition="msdos1"
