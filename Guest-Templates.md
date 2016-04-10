@@ -20,7 +20,7 @@ need the `boot` command, so that option can be removed from the guest
 configuration file for both install & run.
 
 In `vm-bhyve-0.12.5`, the partition option is not needed for any `grub-bhyve` guests
-if partition 1 is correct.
+if partition 1 (msdos1/openbsd1) is correct.
 
 For a full list of the available configuration options, along with a description
 of each, please see the man page or `config.sample` in the sample-templates directory.
