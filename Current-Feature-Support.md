@@ -14,7 +14,7 @@ A (fairly) complete list of the functionality that vm-bhyve currently supports. 
  - Any number of virtual switches with interfaces created and bridged dynamically
  - VLAN support for virtual switches
  - NAT support for virtual switches
- - Ability to connect guests to manually configured bridges (`vm switch import bridgeX`)
+ - Ability to connect guests to manually configured bridges (`vm switch import myswitch bridgeX`)
  - Detailed information output for guests and virtual switches (`vm info` & `vm switch info`)
  - Multiple disk devices for a guest (Up to 3 for UEFI guests)
  - Multiple network adapters
