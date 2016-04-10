@@ -1,5 +1,6 @@
 A (fairly) complete list of the functionality that vm-bhyve currently supports. Unless noted, all features are available for all types of guest.
 
+ - Simple configuration file that can be easily edited by hand
  - FreeBSD guests (including FreeBSD based software like pfSense)
  - Linux / OpenBSD / NetBSD guests. Pretty much anything that can be run using `grub-bhyve`
  - Windows guests
