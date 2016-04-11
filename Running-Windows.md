@@ -2,7 +2,7 @@ Windows uses the recent UEFI support in bhyve. This requires a UEFI firmware fil
 
 ### Fetch the firmware, and place it in `.config` directory
 
-    # http://people.freebsd.org/~grehan/bhyve_uefi/BHYVE_UEFI_20151002.fd
+    # fetch http://people.freebsd.org/~grehan/bhyve_uefi/BHYVE_UEFI_20151002.fd
     # mv BHYVE_UEFI_20151002.fd /my/vm/dir/.config/BHYVE_UEFI.fd
 
 ### Create an unattended Windows installation file
