@@ -15,3 +15,4 @@
 
 **Development**
   - [Code Layout](https://github.com/churchers/vm-bhyve/wiki/Code-Layout)
+  - [Coding Style](https://github.com/churchers/vm-bhyve/wiki/Style)
