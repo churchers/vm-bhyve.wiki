@@ -78,3 +78,4 @@ In general, `;;` should be placed on a new line to improve readability. The exce
         one)   __func_one ;;
         two)   __func_two ;;
         three) __func_three ;;
+    esac
