@@ -20,10 +20,10 @@ Install vm-bhvye
 Create a dataset for your virtual machines. If you're not using ZFS, just create a normal directory.
 
 **Lines 3-4**  
-Enable vm-bhyve in /etc/rc.conf and set the dataset to use. If not using ZFS, just set $vm_dir="/my/vm/folder".
+Enable vm-bhyve in /etc/rc.conf and set the dataset to use. If not using ZFS, just set `$vm_dir="/my/vm/folder"`.
 
 **Line 5**  
-Run the vm init command to create the required directories under $vm_dir and load kernel modules.
+Run the vm init command to create the required directories under `$vm_dir` and load kernel modules.
 
 **Line 6** 
 Install the sample templates that come with vm-bhyve.
