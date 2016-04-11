@@ -23,6 +23,10 @@ We proceed all functions with a small description that explains what the functio
 
 ### Coding Style
 
+##### Commenting
+
+Any code should be well commented, especially if it's not instantly clear exactly what the code is doing.
+
 ##### Indentation
 
 All code should be correctly indented, using 4 spaces.
@@ -31,10 +35,12 @@ All code should be correctly indented, using 4 spaces.
 
 If statements are written as follows. If there are multiple statements, there should be a blank line inbetween.
 
+    # check something
     if [ test ]; then
         code
     fi
 
+    # check something else
     if [ test2 ]; then
         code2
     fi
