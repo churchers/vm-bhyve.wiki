@@ -29,3 +29,19 @@ file, a ZVOL, or even a real disk under `/dev/`
     disk0_type="virtio-blk"
     disk0_name="disk0.img"
     disk0_opts="nocache,direct"
+
+### Custom ZVOL disk
+
+If you would like to attach an additional disk to an existing guest, using a ZVOL follow this instructions.
+
+First of all, create a new ZVOL for the disk image. If you do not want the ZVOL to be sparse, remove the `-s` option.
+
+    # zfs create -sV 50G -o volmode=dev path/to/dataset/zvol
+
+Then add this as an additional disk to your guest configuration file.
+
+    # vm configure my guest
+
+    disk1_name="/dev/zvol/path/to/dataset/zvol"
+    disk1_type="virtio-blk"
+    disk1_dev="custom"
