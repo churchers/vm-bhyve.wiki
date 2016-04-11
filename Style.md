@@ -21,7 +21,7 @@ Where it makes sense, function names also make it clear where they are defined
     __vm_switch_* - ./lib/vm-switch
     __config_* - ./lib/vm-config
 
-We proceed all functions with a small description that explains what the function does, and lists arguments and/or return values.
+We preceed all functions with a small description that explains what the function does, and lists arguments and/or return values.
 
 ### Coding Style
 
