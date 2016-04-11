@@ -29,7 +29,7 @@ Run the vm init command to create the required directories under `$vm_dir` and l
 Install the sample templates that come with vm-bhyve.
 
 **Lines 7-8**  
-Create a virtual switch called 'public' and attach your network interface to it. Replace em0 with whatever interface connects your machine to the network.
+Create a virtual switch called 'public' and attach your network interface to it. Replace `em0` with whatever interface connects your machine to the network.
 
 **Line 9**  
 Download a copy of FreeBSD from the ftp site.
