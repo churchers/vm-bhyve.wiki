@@ -1,3 +1,25 @@
+### Version 0.10 (Completed)
+
+Completely re-written the `grub-bhyve` support. Users have full control over the boot and install commands passed to the loader, using `grub_installX` and `grub_runX` options.
+
+### Version 0.11 (Completed)
+
+Updated `grub-bhyve` support so we now use automatic `grub.cfg` files located on the host, and no longer pass boot commands directly to the loader. This provides the following benefits
+
+* The loader always runs on the guest console, so if the guest does not boot, users can access the loader using the `vm console` command.
+* If a user reboots a guest from the console, the loader will appear and the user has the option to either boot the default option (which will boot automatically), or access the grub command line.
+* In previous versions, `grub-bhyve` could hang and use 100% cpu if the boot commands were incorrect. This should no longer happen.
+* The `boot` command is no longer required for install or boot, simplifying the configuration file.
+
+### Version 0.12 (Completed)
+
+* Added support for rctl limits
+
+### Version 0.12.5 (Completed)
+
+* Defaulted to partition 1 for grub guests, which means the partition option no longer needs to be specified in configuration if partition 1 is correct (which it is in most cases).
+* Added `-f` foreground option which allows guest (and installer) to be run in the foreground. This has proved very useful for installs, removing the need to connect to the console after running the `vm install` command.
+
 ### Version 1.0
 
 The current plan is for the existing codebase (as of 0.12.5) to become v1.0 once I've had a few weeks to make sure there are no obvious bugs. I am happy with the current feature set. Various versions of FreeBSD/Linux/NetBSD/OpenBSD/Windows have all been tested and appear to work fine. I've tried setting 5 various guests to start on host boot, which started without issue.
