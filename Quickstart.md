@@ -35,4 +35,4 @@ Create a virtual switch called 'public' and attach your network interface to it.
 Download a copy of FreeBSD from the ftp site.
 
 **Lines 10-12**  
-Create a new guest using the `default.conf` FreeBSD template, run the installer and then connect to its console. At this point proceed through the installation as normal. By specifying the -f option before the install command, the guest will run directly on your terminal so the console command is not required. (Bear in mind that you won't get back to your terminal until the guest is fully shutdown)
+Create a new guest using the `default.conf` FreeBSD template, run the installer and then connect to its console. At this point proceed through the installation as normal. By specifying the `-f` option before the install command, the guest will run directly on your terminal so the console command is not required. (Please note the `-f` option is only supported in vm-bhyve-0.12.5+)
