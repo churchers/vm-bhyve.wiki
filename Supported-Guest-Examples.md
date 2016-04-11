@@ -99,6 +99,23 @@ should work fine as long as the install grub command is updated as required.
     grub_run_partition="msdos1"
     grub_run_dir="/grub2"
 
+### RedHat 6.5 (LVM)
+
+This is based on using kernel `2.6.32-431.el6.x86_64`
+If your version contains a different kernel version, update the configuration below as necessary. If you don't know the kernel version, boot the guest with no grub commands specified. You can then use the `vm console` command to access the bootloader. From the bootloader browse the guest to find the correct kernel (`ls (hd0,1)/`).
+
+To exit the bootloader, either enter the correct boot commands manually to boot the guest fully, or type `exit` to cause the bootloader to exit. As normal, use `~ + Ctrl+D` to exit the console.
+
+    guest="linux"
+    loader="grub"
+    grub_install0="linux /isolinux/vmlinuz"
+    grub_install1="initrd /isolinux/initrd.img"
+    grub_install2="boot"
+    grub_run_partition="msdos1"
+    grub_run0="linux /vmlinuz-2.6.32-431.el6.x86_64 root=/dev/mapper/VolGroup-lv_root"
+    grub_run1="initrd /initramfs-2.6.32-431.el6.x86_64.img"
+    grub_run2="boot"
+
 ### Debian & Ubuntu
 
     guest="linux"
