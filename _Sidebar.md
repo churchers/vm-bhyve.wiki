@@ -5,4 +5,4 @@
  - [Roadmap](https://github.com/churchers/vm-bhyve/wiki/Roadmap)
 
 **How-To / Examples**
-  - [Guest Templates](https://github.com/churchers/vm-bhyve/wiki/Guest-Templates)
+  - [Supported Guest Examples](https://github.com/churchers/vm-bhyve/wiki/Guest-Templates)
