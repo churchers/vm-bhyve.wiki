@@ -4,7 +4,7 @@ An overview of the files that make up `vm-bhyve` and their purpose.
 
 This is the main command run by users. This contains very little logic and merely performs a few checks to make sure `vm-bhyve` is enabled, the libraries & `$vm_dir` exist, and that the operating system and current user are ok. If running on ZFS, we replace `$vm_dir` with the mount point for the specified dataset. Then `__parse_cmd` is called to find out what function the user wants to perform.
 
-All functionality is stored in the library files, normally stored in `/usr/local/lib/vm-bhyve/`. We also look in `./lib/` for library files, allowing you to run `vm` directly from the current directory which is useful for development.
+All functionality is stored in the library files, normally stored in `/usr/local/lib/vm-bhyve/`. We also look in `./lib/` for library files, allowing you to run `vm` directly from the current directory, which is useful for development.
 
 #### ./lib/vm-cmd
 
