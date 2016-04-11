@@ -19,6 +19,8 @@ Where it makes sense, function names also make it clear where they are defined
     __vm_switch_* - ./lib/vm-switch
     __config_* - ./lib/vm-config
 
+We proceed all functions with a small description that explains what the function does, and lists arguments and/or return values.
+
 ### Coding Style
 
 ##### Indentation
@@ -27,7 +29,7 @@ All code should be correctly indented, using 4 spaces.
 
 ##### If Statements
 
-If statements are written as following. If there are multiple statements, there should be a blank line inbetween.
+If statements are written as follows. If there are multiple statements, there should be a blank line inbetween.
 
     if [ test ]; then
         code
