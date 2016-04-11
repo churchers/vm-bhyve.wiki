@@ -7,4 +7,4 @@
 **How-To / Examples**
   - [Full Example Template](https://github.com/churchers/vm-bhyve/wiki/Full-Example-Template)
   - [Supported Guest Examples](https://github.com/churchers/vm-bhyve/wiki/Guest-Templates)
-  - [Virtual Disks](https://github.com/churchers/vm-bhyve/wiki/Virtual-Disks)
+  - [Disks](https://github.com/churchers/vm-bhyve/wiki/Virtual-Disks)
