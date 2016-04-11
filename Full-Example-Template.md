@@ -5,7 +5,9 @@ All templates are stored inside `$vm_dir/.templates` and should be called `[my-t
 
     vm create -t my-template-name myguest
 
-If no template name is specified when creating a guest. `default.conf` is used.
+If no template name is specified when creating a guest, `default.conf` is used.
+
+### Example Template (FreeBSD guest)
 
 ```
 guest="freebsd"
