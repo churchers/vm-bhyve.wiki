@@ -5,6 +5,7 @@
  - [Roadmap](https://github.com/churchers/vm-bhyve/wiki/Roadmap)
 
 **How-To / Examples**
+  - [Quickstart](https://github.com/churchers/vm-bhyve/wiki/Quickstart)
   - [Full Example Template](https://github.com/churchers/vm-bhyve/wiki/Full-Example-Template)
   - [Supported Guest Examples](https://github.com/churchers/vm-bhyve/wiki/Guest-Templates)
   - [Disks](https://github.com/churchers/vm-bhyve/wiki/Virtual-Disks)
