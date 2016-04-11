@@ -52,7 +52,7 @@ Where appropriate, tests are reduced to one line for brevity and clarity
 
 ##### Return Values
 
-Where is makes sense, functions should return 0 on success, or any other integer on error. For return values we prefer using `setvar`, rather than `$(func)` and `echo`, which requires a subshell. Not using a subshell has been shown to improve performance.
+Where it makes sense, functions return 0 on success, or any other integer on error. For return values we prefer using `setvar`, rather than `$(func)` and `echo`, which requires a subshell. Not using a subshell has been shown to improve performance.
 
     __good_function(){
         local _var="$1"
