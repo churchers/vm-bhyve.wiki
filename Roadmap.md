@@ -1,6 +1,6 @@
 ### Version 1.0
 
-The current plan is for the existing codebase (as of 0.12.5) to become v1.0 once I've had a few weeks to make sure there's no obvious bugs. I am happy with the current feature set. Various versions of FreeBSD/Linux/NetBSD/OpenBSD/Windows have all been tested and appear to work fine. I've tried setting 5 various guests to start on host boot, which started without issue.
+The current plan is for the existing codebase (as of 0.12.5) to become v1.0 once I've had a few weeks to make sure there are no obvious bugs. I am happy with the current feature set. Various versions of FreeBSD/Linux/NetBSD/OpenBSD/Windows have all been tested and appear to work fine. I've tried setting 5 various guests to start on host boot, which started without issue.
 
 `grub-bhyve` now runs on the guest console always (directly on stdio if using foreground mode) and looks to be a vast improvement on previous methods.
 
