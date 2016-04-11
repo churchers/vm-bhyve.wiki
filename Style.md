@@ -2,10 +2,12 @@
 
 In general we take the following format for variables:
 
-    Global - $ALL_CAPS
-    Local  - $_variable
+    Global - ${ALL_CAPS}
+    Local  - ${_variable}
 
 Unless variables are designed to be global, they should always be declared at the top of the current function using `local`. Quite often functions are designed to modify variables declared in a parent function. In this case, the variable should be listed in the `@modifies` list in the function description to make it clear that the function modifies variables declared outside of its scope.
+
+All variables are accessed using braces - `${_variable}`
 
 ### Functions
 
