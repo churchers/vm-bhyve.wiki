@@ -32,4 +32,4 @@ During installation two channels are available on the console (SetupAcc & SetupE
 
 Once installed, the SAC can be used to view the IP address assigned to the guest. Connect to the console and run `i` to view the interface and IP address.
 
-It's also possible to access the full Windows command prompt from the SAC. Once connected to the console, run `cmd` to create a command prompt channel. You can then switch to this channel and log in using administrator details.
+On a running Windows system, it's also possible to access the full command prompt from the SAC. Once connected to the console, run `cmd` to create a command prompt channel. You can then switch to this channel and log in using administrator details.
