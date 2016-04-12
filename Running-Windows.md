@@ -31,3 +31,5 @@ While Windows is running, the administration serial console (SAC) can be accesse
 During installation two channels are available on the console (SetupAcc & SetupErr) which show installation progress and errors. List channels using the `ch` command, and switch between them using `Esc`+`Tab`. Once the channel you want is displayed, press `Enter` to connect to it.
 
 Once installed, the SAC can be used to view the IP address assigned to the guest. Connect to the console and run `i` to view the interface and IP address.
+
+It's also possible to access the full Windows command prompt from the SAC. Once connected to the console, run `cmd` to create a command prompt channel. You can then switch to this channel and log in using administrator details.
