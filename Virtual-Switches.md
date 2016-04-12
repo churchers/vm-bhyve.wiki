@@ -6,7 +6,7 @@ In the background, each virtual switch relates to a simple `bridge` interface on
 
 ### Viewing information about virtual switches
 
-You can view a list of switches and some basic details using the `list command.
+You can view a list of switches and some basic details using the `list` command.
 
     # vm switch list
     NAME            TYPE       IDENT       VLAN      NAT          PORTS
