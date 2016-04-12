@@ -87,7 +87,8 @@ number, so will need changing if your system doesn't contain kernel `2.6.32-573.
 If you're comfortable in Linux, you can install grub2 in the guest, and configure 
 `vm-bhyve` to use the grub configuration file instead. By default `vm-bhyve` looks
 for grub configuration files in `/boot/grub/grub.cfg`, although that can be controlled
-with the `grub_run_dir` and `grub_run_file` configuration settings.
+with the `grub_run_dir` and `grub_run_file` configuration settings. (See the CentOS 7
+example below which boots using the `/grub2/grub.cfg` file in the guest)
 
     guest="linux"
     loader="grub"
