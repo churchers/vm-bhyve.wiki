@@ -32,7 +32,7 @@ file, a ZVOL, or even a real disk under `/dev/`
 
 ### Custom ZVOL disk
 
-If you would like to attach an additional disk to an existing guest using a ZVOL, follow this instructions.
+If you would like to attach an additional disk to an existing guest using a ZVOL, follow these instructions.
 
 First of all, create a new ZVOL for the disk image. If you do not want the ZVOL to be sparse, remove the `-s` option.
 
