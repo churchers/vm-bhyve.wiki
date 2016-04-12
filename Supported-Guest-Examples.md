@@ -19,7 +19,7 @@ If you are running `vm-bhyve-0.11` or newer, the grub guests no longer
 need the `boot` command, so that option can be removed from the guest 
 configuration file for both install & run.
 
-In `vm-bhyve-0.12.5`, the partition option is not needed for any `grub-bhyve` guests
+In `vm-bhyve-0.12.5`, the `grub_run_partition` option is not needed for any `grub-bhyve` guests
 if partition 1 (msdos1/openbsd1) is correct.
 
 For a full list of the available configuration options, along with a description
@@ -51,11 +51,13 @@ emulation needs to be ahci-hd.
     grub_run0="knetbsd -h -r ld0a (hd0,msdos1)/netbsd"
     grub_run1="boot"
 
-### OpenBSD 5.9 amd64
+### OpenBSD
 
-Please note that the OpenBSD installer has the version number and CPU
-architecture specified. i386 is reported to work, and other versions 
-should work fine as long as the install grub command is updated as required.
+The example below is for OpenBSD 5.9 amd64, as the install command
+contains the version number and architecture. I have run 5.7 successfully
+and other versions should work fine as long as the version number in 
+the install command is updated. i386 guests are also reported to work, again
+provided the install command is updated as required.
 
     guest="generic"
     loader="grub"
@@ -78,6 +80,14 @@ should work fine as long as the install grub command is updated as required.
     grub_run2="boot"
 
 ### CentOS 6 (LVM)
+
+Please note that the CentOS kernel and initramfs files contain the kernel version
+number, so will need changing if your system doesn't contain kernel `2.6.32-573.el6`.
+
+If you're comfortable in Linux, you can install grub2 in the guest, and configure 
+`vm-bhyve` to use the grub configuration file instead. By default `vm-bhyve` looks
+for grub configuration files in `/boot/grub/grub.cfg`, although that can be controlled
+with the `grub_run_dir` and `grub_run_file` configuration settings.
 
     guest="linux"
     loader="grub"
