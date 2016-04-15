@@ -1,4 +1,4 @@
-vm-bhyve has built in support for the `grub2-bhyve` software, which is capable of booting most guests that can be booted by GRUB2. This page describes how `grub2-bhyve` can be configured to boot guests in a range of configurations.
+vm-bhyve has built in support for the `grub2-bhyve` software, which is capable of booting most guests that can be booted by GRUB2. This page describes the various configuration options that can be placed in the guest config file to control `grub2-bhyve`, and the effect they have.
 
 In order for a guest to use the `grub2-bhyve` loader, you need to set `loader="grub"` in the guest configuration file.
 
