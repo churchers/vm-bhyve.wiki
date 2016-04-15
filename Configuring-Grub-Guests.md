@@ -23,6 +23,20 @@ If for example, your guest operating system calls the file `/grub2/grub2.conf`, 
     grub_run_dir="/grub2"
     grub_run_file="grub2.conf"
 
+### grub.cfg configuration on a different partition
+
+By default vm-bhyve specifies `hd0,1` as the root for the guest disk partition. If your boot partition is not 1, an alternative partition can be specified in the configuration file.
+
+    grub_run_partition="2"
+
+With this configuration, `grub2-bhyve` will look in `(hd0,2)/boot/grub/grub.cfg` for the grub configuration file.
+The partition also affects custom commands, so let's say you specify the following configuration for example:
+
+    grub_run_partition="2"
+    grub_run0="linux /vmlinuz" 
+
+This will effectively perform the same as running `linux (hd0,2)/vmlinuz` from the `grub>` cli.
+
 ### No GRUB2 in the guest, custom boot commands
 
 As mentioned above, if the guest has no GRUB2 configuration file, when the guest starts `grub2-bhyve` will just fall back to the `grub>` cli. At this point you can connect to the guest and enter the relevant commands to boot the guest. For example to boot NetBSD, you could access the grub cli and enter the following:
@@ -37,3 +51,10 @@ Of course, running this every time you start or restart the guest is not ideal. 
 If more than one command is needed, add additional lines and change `run0` to `run1`, then `run2`, etc. If any boot commands are specified in this way, vm-bhyve will create a custom `grub.cfg` file. On booting the guest, a custom grub menu is displayed containing a single `guestname (bhyve run)` option. This option is then booted by default after 3 seconds. (The 3 second timeout can be changed using the `loader_timeout="X"` guest configuration option.
 
 For most linux guests it's preferable to install GRUB2 in the guest if possible as it allows the guest to manage the configuration file. Sometimes a kernel upgrade can require changes to the boot commands, and if the commands have been manually entered into the guest, it will not boot until they are manually updated.
+
+### Installer commands
+
+As normal, `grub2-bhyve` will look in `/boot/grub/grub.cfg` on the cd for a grub configuration file. If it can't find one it will drop to the `grub>` cli. We do not provide configuration options to tell `grub2-bhyve` to look in other locations, but we do provide the facility to specify custom boot commands. As an example, these are the commands from the CentOS 6 sample template that successfully boot the ISO installer
+
+    grub_install0="linux /isolinux/vmlinuz"
+    grub_install1="initrd /isolinux/initrd.img"
