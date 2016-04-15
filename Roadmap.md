@@ -24,9 +24,7 @@ Updated `grub-bhyve` support so we now use automatic `grub.cfg` files located on
 
 The current plan is for the existing codebase (as of 0.12.5) to become v1.0 once I've had a few weeks to make sure there are no obvious bugs. I am happy with the current feature set. Various versions of FreeBSD/Linux/NetBSD/OpenBSD/Windows have all been tested and appear to work fine. I've tried setting 5 various guests to start on host boot, which started without issue.
 
-`grub-bhyve` now runs on the guest console always (directly on stdio if using foreground mode) and looks to be a vast improvement on previous methods.
-
-Foreground mode has also proved to be very useful for installs, as you get direct access to the bootloaded for bhyveload/grubbhyve guests, and do not need to bother connecting to the guest console separately.
+As of 15th Apr, the current code has been promoted to 1.0-beta. I plan to leave it in this state for a week or two, with any changes just incrementing the revision/build number (which is now a separate integer number). After that I will move to 1.0 and submit a port update. Any functionality changes will now be 1.1 and will likely stay GitHub only for the time being. I would rather not send constant port updates to FreeBSD; Users wanting the latest and greatest can download from GitHub, anyone else can get a stable 1.0 from ports.
 
 ### Future Plans
 
