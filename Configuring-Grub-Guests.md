@@ -1,8 +1,8 @@
-vm-bhyve has built in support for the `grub2-bhyve` software, which is capable of booting most guests that can be booted by GRUB2. This page shows how `grub2-bhyve` can be configured to boot guests in a range of configurations.
+vm-bhyve has built in support for the `grub2-bhyve` software, which is capable of booting most guests that can be booted by GRUB2. This page describes how `grub2-bhyve` can be configured to boot guests in a range of configurations.
 
-All these examples are based on configuring vm-bhyve to use the grub loader for a guest, easily set by setting `loader="grub"`.
+In order for a guest to use the `grub2-bhyve` loader, you need to set `loader="grub"` in the guest configuration file.
 
-The bhyve grub loader is run on the guest console, so while the guest is in the `Bootloader` stage, you can access it using the standard `vm console guest` command.
+The grub loader is run on the guest console, so while the guest is in the `Bootloader` stage, you can access it using the standard `vm console guest` command.
 
 ### No configuration
 
