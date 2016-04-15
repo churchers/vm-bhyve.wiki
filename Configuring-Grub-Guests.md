@@ -1,0 +1,39 @@
+vm-bhyve has built in support for the `grub2-bhyve` software, which is capable of booting most guests that can be booted by GRUB2. This page shows how `grub2-bhyve` can be configured to boot guests in a range of configurations.
+
+All these examples are based on configuring vm-bhyve to use the grub loader for a guest, easily set by setting `loader="grub"`.
+
+The bhyve grub loader is run on the guest console, so while the guest is in the `Bootloader` stage, you can access it using the standard `vm console guest` command.
+
+### No configuration
+
+If you do not specify any grub configuration at all, `grub2-bhyve` will look for a `/boot/grub/grub.cfg` GRUB2 file in the guest. If this file exists it will be processed, which in most cases means you will be shown a boot menu with a choice of options.
+
+If no GRUB2 configuration file is found, grub2-bhyve will just drop to the `grub>` cli. You can access this using `vm console guest` to enter grub commands manually.
+
+### grub.cfg GRUB2 config file in the guest, non standard location.
+
+If your guest has a GRUB2 configuration file, but it is not in the standard location looked in by `grub2-bhyve`, you can specify the location using configuration options in the guest. These options are `grub_run_dir` and `grub_run_file`.
+
+For example, CentOS 7 seems to use `/grub2/grub.cfg`. Because the filename is still the same we don't need to change that,  but we need to tell `grub2-bhyve` the new directory to look in:
+
+    grub_run_dir="/grub2"
+
+If for example, your guest operating system calls the file `/grub2/grub2.conf`, you could specify the following:
+
+    grub_run_dir="/grub2"
+    grub_run_file="grub2.conf"
+
+### No GRUB2 in the guest, custom boot commands
+
+As mentioned above, if the guest has no GRUB2 configuration file, when the guest starts `grub2-bhyve` will just fall back to the `grub>` cli. At this point you can connect to the guest and enter the relevant commands to boot the guest. For example to boot NetBSD, you could access the grub cli and enter the following:
+
+    grub> knetbsd -h -r ld0a /netbsd
+    grub> boot
+
+Of course, running this every time you start or restart the guest is not ideal. However, you can specify the needed commands in the guest configuration file (`boot` is not required):
+
+    grub_run0="knetbsd -h -r ld0a /netbsd"
+
+If more than one command is needed, add additional lines and change `run0` to `run1`, then `run2`, etc. If any boot commands are specified in this way, vm-bhyve will create a custom `grub.cfg` file. On booting the guest, a custom grub menu is displayed containing a single `guestname (bhyve run)` option. This option is then booted by default after 3 seconds. (The 3 second timeout can be changed using the `loader_timeout="X"` guest configuration option.
+
+For most linux guests it's preferable to install GRUB2 in the guest if possible as it allows the guest to manage the configuration file. Sometimes a kernel upgrade can require changes to the boot commands, and if the commands have been manually entered into the guest, it will not boot until they are manually updated.
