@@ -11,6 +11,7 @@
   - [Disks](https://github.com/churchers/vm-bhyve/wiki/Virtual-Disks)
   - [Network Interfaces](https://github.com/churchers/vm-bhyve/wiki/Virtual-Network-Interfaces)
   - [Virtual Switches](https://github.com/churchers/vm-bhyve/wiki/Virtual-Switches)
+  - [Grub Configuration](https://github.com/churchers/vm-bhyve/wiki/Configuring-Grub-Guests)
   - [Running Windows](https://github.com/churchers/vm-bhyve/wiki/Running-Windows)
 
 **Development**
