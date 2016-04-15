@@ -50,7 +50,7 @@ Of course, running this every time you start or restart the guest is not ideal. 
 
 If more than one command is needed, add additional lines and change `run0` to `run1`, then `run2`, etc. If any boot commands are specified in this way, vm-bhyve will create a custom `grub.cfg` file. On booting the guest, a custom grub menu is displayed containing a single `guestname (bhyve run)` option. This option is then chosen by default after 3 seconds. (The 3 second timeout can be changed using the `loader_timeout="X"` guest configuration option)
 
-For most linux guests it's preferable to install GRUB2 in the guest if possible as it allows the guest to manage the configuration file. Sometimes a kernel upgrade can require changes to the boot commands, and if the commands have been manually entered into the guest, it will not boot until they are manually updated.
+For most linux guests it's preferable to install GRUB2 in the guest if possible as it allows the guest to manage the configuration file. Sometimes a kernel upgrade can require changes to the boot commands, and if the commands have been manually entered into the guest config file, it will not boot until they are manually updated.
 
 ### Installer commands
 
