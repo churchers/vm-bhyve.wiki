@@ -39,7 +39,7 @@ This will effectively perform the same as running `linux (hd0,2)/vmlinuz` from t
 
 ### No GRUB2 in the guest, custom boot commands
 
-As mentioned above, if the guest has no GRUB2 configuration file, when the guest starts `grub2-bhyve` will just fall back to the `grub>` cli. At this point you can connect to the guest and enter the relevant commands to boot the guest. For example to boot NetBSD, you could access the grub cli and enter the following:
+As mentioned above, if the guest has no GRUB2 configuration file, when the guest starts `grub2-bhyve` will just fall back to the `grub>` cli. At this point you can connect to the guest and enter the relevant commands to boot it. For example to boot NetBSD, you could access the grub cli and enter the following:
 
     grub> knetbsd -h -r ld0a /netbsd
     grub> boot
@@ -48,7 +48,7 @@ Of course, running this every time you start or restart the guest is not ideal. 
 
     grub_run0="knetbsd -h -r ld0a /netbsd"
 
-If more than one command is needed, add additional lines and change `run0` to `run1`, then `run2`, etc. If any boot commands are specified in this way, vm-bhyve will create a custom `grub.cfg` file. On booting the guest, a custom grub menu is displayed containing a single `guestname (bhyve run)` option. This option is then booted by default after 3 seconds. (The 3 second timeout can be changed using the `loader_timeout="X"` guest configuration option.
+If more than one command is needed, add additional lines and change `run0` to `run1`, then `run2`, etc. If any boot commands are specified in this way, vm-bhyve will create a custom `grub.cfg` file. On booting the guest, a custom grub menu is displayed containing a single `guestname (bhyve run)` option. This option is then chosen by default after 3 seconds. (The 3 second timeout can be changed using the `loader_timeout="X"` guest configuration option)
 
 For most linux guests it's preferable to install GRUB2 in the guest if possible as it allows the guest to manage the configuration file. Sometimes a kernel upgrade can require changes to the boot commands, and if the commands have been manually entered into the guest, it will not boot until they are manually updated.
 
