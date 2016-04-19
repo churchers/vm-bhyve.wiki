@@ -6,19 +6,19 @@ Completely re-written the `grub-bhyve` support. Users have full control over the
 
 Updated `grub-bhyve` support so we now use automatic `grub.cfg` files located on the host, and no longer pass boot commands directly to the loader. This provides the following benefits
 
-* The loader always runs on the guest console, so if the guest does not boot, users can access the loader using the `vm console` command.
-* If a user reboots a guest from the console, the loader will appear and the user has the option to either boot the default option (which will boot automatically), or access the grub command line.
-* In previous versions, `grub-bhyve` could hang and use 100% cpu if the boot commands were incorrect. This should no longer happen.
-* The `boot` command is no longer required for install or boot, simplifying the configuration file.
+ - [ ] The loader always runs on the guest console, so if the guest does not boot, users can access the loader using the `vm console` command.
+ - [ ] If a user reboots a guest from the console, the loader will appear and the user has the option to either boot the default option (which will boot automatically), or access the grub command line.
+ - [ ] In previous versions, `grub-bhyve` could hang and use 100% cpu if the boot commands were incorrect. This should no longer happen.
+ - [ ] The `boot` command is no longer required for install or boot, simplifying the configuration file.
 
 ### Version 0.12 (Completed)
 
-* Added support for rctl limits
+ - [ ] Added support for rctl limits
 
 ### Version 0.12.5 (Completed)
 
-* Defaulted to partition 1 for grub guests, which means the partition option no longer needs to be specified in configuration if partition 1 is correct (which it is in most cases).
-* Added `-f` foreground option which allows guest (and installer) to be run in the foreground. This has proved very useful for installs, removing the need to connect to the console after running the `vm install` command.
+ - [ ] Defaulted to partition 1 for grub guests, which means the partition option no longer needs to be specified in configuration if partition 1 is correct (which it is in most cases).
+ - [ ] Added `-f` foreground option which allows guest (and installer) to be run in the foreground. This has proved very useful for installs, removing the need to connect to the console after running the `vm install` command.
 
 ### Version 1.0
 
@@ -38,6 +38,6 @@ Version 1.1 has been started in GitHub master, with the current main changes bei
 
 ### Future Plans
 
- - The most imminent plans will be for the inclusion of UEFI graphics support when that arrives in bhyve. This should  allow access to the vga console for UEFI guests such as Windows.
+ - [ ] The most imminent plans will be for the inclusion of UEFI graphics support when that arrives in bhyve. This should  allow access to the vga console for UEFI guests such as Windows.
 
- - Unfortunately using `grub-bhyve` via the current method doesn't look like a viable solution in the long term. A user who has access to the guest console can reboot to the loader, and then browse the host file system. UEFI still seems to be the end goal for running guests in a real environment where secure separation between the host & guest in required.
+ - [ ] Unfortunately using `grub-bhyve` via the current method doesn't look like a viable solution in the long term. A user who has access to the guest console can reboot to the loader, and then browse the host file system. UEFI still seems to be the end goal for running guests in a real environment where secure separation between the host & guest in required.
