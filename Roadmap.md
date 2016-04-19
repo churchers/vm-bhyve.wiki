@@ -26,6 +26,16 @@ The current plan is for the existing codebase (as of 0.12.5) to become v1.0 once
 
 As of 15th Apr, the current code has been promoted to 1.0-beta. I plan to leave it in this state for a week or two, with any changes just incrementing the revision/build number (which is now a separate integer number). After that I will move to 1.0 and submit a port update. Any functionality changes will now be 1.1 and will likely stay GitHub only for the time being. I would rather not send constant port updates to FreeBSD; Users wanting the latest and greatest can download from GitHub, anyone else can get a stable 1.0 from ports.
 
+This version has now been branched to 1-0.stable. Ports will be updated with this version once I'm happy to take it out of beta. The version number has been simplified to just 1.0, with an additional build number. If any fixes are needed, they will be done on this branch, and if required, updated in ports with a 1.0-pX version number.
+
+### Version 1.1
+
+Version 1.1 has been started in GitHub master, with the current main changes being the following:
+
+ - [ ] Addition of "datastore" concept and `vm datastore` command set. This allow us to create multiple locations to store virtual machines. Guests can be created on a specific datastore, and we look in all locations when trying to find a guest specified by the user.
+ - [ ] Moved "global" configuration into `$vm_dir/.config/system.conf`. For a short while we had both a `switch` and `datastore` configuration file. These are now combined, and we have new `__config` functions that load and access this file, so we don't have to continually resort to `sysrc`.
+ - [ ] Removal of `guest` configuration setting. Users will need to make sure they have either `loader="grub"` or `loader="bhyveload"` specified for any guests that need it.
+
 ### Future Plans
 
  - The most imminent plans will be for the inclusion of UEFI graphics support when that arrives in bhyve. This should  allow access to the vga console for UEFI guests such as Windows.
