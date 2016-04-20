@@ -4,7 +4,7 @@ Basic configuration works as normal. You create a directory or ZFS dataset for y
 
     vm_dir="zfs:pool/my/dataset"
 
-When running `vm-bhyve`, this directory is used for ISO files, and core configuration data. This also becomes the default datastore for virtual machines. If you list datastores, you will see this displayed.
+When running `vm-bhyve`, this directory is used for ISO files and core configuration data. This also becomes the default datastore for virtual machines. If you list datastores, you will see this displayed.
 
     # vm datastore list
     NAME            TYPE        PATH                      ZFS DATASET
