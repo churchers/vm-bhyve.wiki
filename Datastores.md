@@ -26,7 +26,7 @@ When creating virtual machines, they will be created on the default datastore. H
 
     # vm create -d ssd -t centos7 -s 50G centos-ssd
 
-The list commands have also been updated to display datastore information.
+The list and info commands have also been updated to display datastore information.
 
     # vm list
     NAME            DATASTORE       LOADER      CPU    MEMORY    AUTOSTART    STATE
