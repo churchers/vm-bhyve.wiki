@@ -7,6 +7,7 @@ A (fairly) complete list of the functionality that vm-bhyve currently supports. 
  - SmartOS guests (note that SmartOS always requires install mode as it does not install to harddisk)
  - Guest templates that can be used to specify config/disks/networking/etc for new guests
  - Support for running on ZFS, or any other file system
+ - Multiple datastores - Create multiple locations to store virtual machine data
  - Support for sparse files, zvol, sparse-zvol or custom disk devices
  - Running guest or installer on a `nmdm` console or stdio
  - Dynamic allocation of nmdm devices for consoles
