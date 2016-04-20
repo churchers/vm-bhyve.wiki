@@ -22,7 +22,7 @@ New datastores can be added using the `# vm datastore add <name> <spec>` command
 
 A datastore can be removed using the `# vm datastore remove <name>` command. The datastore is only removed from configuration, any data is left in place.
 
-When creating virtual machines, they will be created on the default datastore by default. However you can specify another datastore using the `-d` option
+When creating virtual machines, they will be created on the default datastore. However you can specify another datastore using the `-d` option
 
     # vm create -d ssd -t centos7 -s 50G centos-ssd
 
