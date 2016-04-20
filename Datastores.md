@@ -12,7 +12,7 @@ When running `vm-bhyve`, this directory is used for ISO files and core configura
 
 This shows the name, type and filesystem path for the datastore. For ZFS stores, it also shows the dataset name.
 
-New datastores can be added using the `# vm datastore add <name> <spec>` command. The name must be a string of letters, numbers and `-_.` characters up to 16 chars in length. Just like vm_dir in `/etc/rc.conf`, the datastore spec should either be a directory path, or `zfs:pool/dataset`. Please note that we do not create the directory or dataset for you, it should already exist.
+New datastores can be added using the `# vm datastore add <name> <spec>` command. The name must be a string of letters, numbers and `-_.` characters up to 16 chars in length. Just like `vm_dir` in `/etc/rc.conf`, the datastore spec should either be a directory path, or `zfs:pool/dataset`. Please note that we do not create the directory or dataset for you, it should already exist.
 
     # vm datastore add ssd zfs:sys/data/vm2
     # vm datastore list
