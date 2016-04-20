@@ -2,7 +2,7 @@ The master repo on GitHub (1.1-alpha) now contains support for multiple datastor
 
 Basic configuration works as normal. You create a directory or ZFS dataset for your `vm-bhyve` configuration and guests to use. This is set in `/etc/rc.conf` as normal.
 
-    vm_dir="zfs:pool/my/dataset"
+    vm_dir="zfs:sys/data/vm"
 
 When running `vm-bhyve`, this directory is used for ISO files and core configuration data. This also becomes the default datastore for virtual machines. If you list datastores, you will see this displayed.
 
