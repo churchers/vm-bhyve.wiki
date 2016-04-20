@@ -10,6 +10,7 @@
   - [Supported Guest Examples](https://github.com/churchers/vm-bhyve/wiki/Supported-Guest-Examples)
   - [Disks](https://github.com/churchers/vm-bhyve/wiki/Virtual-Disks)
   - [Network Interfaces](https://github.com/churchers/vm-bhyve/wiki/Virtual-Network-Interfaces)
+  - [Datastores](https://github.com/churchers/vm-bhyve/wiki/Datastores)
   - [Virtual Switches](https://github.com/churchers/vm-bhyve/wiki/Virtual-Switches)
   - [Grub Configuration](https://github.com/churchers/vm-bhyve/wiki/Configuring-Grub-Guests)
   - [Running Windows](https://github.com/churchers/vm-bhyve/wiki/Running-Windows)
