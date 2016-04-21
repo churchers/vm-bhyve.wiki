@@ -32,7 +32,7 @@ This version has now been branched to 1-0.stable. Ports will be updated with thi
 
 Version 1.1 has been started in GitHub master, with the current main changes being the following:
 
- - [ ] Addition of "datastore" concept and `vm datastore` command set. This allow us to create multiple locations to store virtual machines. Guests can be created on a specific datastore, and we look in all locations when trying to find a guest specified by the user.
+ - [ ] Addition of "datastore" concept and `vm datastore` command set. This allows us to create multiple locations to store virtual machines. Guests can be created on a specific datastore, and we look in all locations when trying to find a guest specified by the user.
  - [ ] Moved "global" configuration into `$vm_dir/.config/system.conf`. For a short while we had both a `switch` and `datastore` configuration file. These are now combined, and we have new `__config` functions that load and access this file, so we don't have to continually resort to `sysrc`.
  - [ ] Removal of `guest` configuration setting. Users will need to make sure they have either `loader="grub"` or `loader="bhyveload"` specified for any guests that need it.
 
