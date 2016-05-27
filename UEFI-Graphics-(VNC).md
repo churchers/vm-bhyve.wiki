@@ -23,7 +23,7 @@ The following option needs to be added to the configuration file.
 ```
 graphics="yes"
 ```
-On starting the guest, a frame buffer device should be added to the guest, and is accessible by connecting to any host IP address on port 5900.
+On starting the guest, an 800x600 frame buffer device should be added to the guest, and is accessible by connecting to any host IP address on port 5900.
 
 #### Additional configuration options
 By default a PS2 mouse is created in the guest. This is the only supported mouse for older versions of Windows/FreeBSD. Newer versions support the XHCI mouse which works much better. The improved mouse can be enabled by adding the following config:
