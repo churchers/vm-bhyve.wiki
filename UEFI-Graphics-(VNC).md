@@ -1,7 +1,9 @@
 As of 27th May, bhyve UEFI now supports a frame buffer device which is accessible using VNC.
 
-#### Update Bhyve
+#### Update vm-bhyve
+You'll need the latest copy of master from GitHub.
 
+#### Update Bhyve
 Download the latest bhyve code and rebuild the bhyve executable.
 This builds very quickly and easily.
 ````
