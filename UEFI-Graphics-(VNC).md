@@ -23,7 +23,7 @@ The following option needs to be added to the configuration file.
 ```
 graphics="yes"
 ```
-On starting the guest, an 800x600 frame buffer device should be added to the guest, and is accessible by connecting to any host IP address on port 5900.
+On starting the guest, an 800x600 frame buffer device should be added to the guest. We try to dynamically assign an available port for the vnc server to listen on. You can see the port assigned in `vm list` output (or in `vm info guest` under console-ports).
 
 #### Additional configuration options
 By default a PS2 mouse is created in the guest. This is the only supported mouse for older versions of Windows/FreeBSD. Newer versions support the XHCI mouse which works much better. The improved mouse can be enabled by adding the following config:
@@ -36,7 +36,7 @@ If you want VNC to listen on a specific host IP address, specify the following o
 graphics_listen="1.2.3.4"
 ```
 
-You can also choose a port other than 5900. Obviously if you have multiple guests, a different port number will need to be used for each. In the future we will dynamically assign an available port.
+You can also choose a port other than 5900. Obviously if you have multiple guests, a different port number will need to be used for each. If not specified we automatically pick a port that is available, starting at 5900.
 ```
 graphics_port="5901"
 ```
