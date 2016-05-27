@@ -4,13 +4,14 @@ As of 27th May, bhyve UEFI now supports a frame buffer device which is accessibl
 You'll need the latest copy of master from GitHub.
 
 #### Update Bhyve
-Download the latest bhyve code and rebuild the bhyve executable.
+Download the latest bhyve code and rebuild the bhyve executable. You'll want a reasonably up to date system and src tree.
 This builds very quickly and easily.
 ````
 svn co http://svn.freebsd.org/base/projects/bhyve_graphics path/to/dir
 cd path/to/dir
 make BHYVE_SYSDIR=/usr/src -m /usr/src/share/mk
 ```
+You should now be able to replace the original `/usr/sbin/bhyve` executable.
 
 #### Get the latest UEFI firmware
 Download the latest UEFI firmware from @grehan, and overwrite the original UEFI firmware that `vm-bhyve` uses.
