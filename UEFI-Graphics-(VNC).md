@@ -31,7 +31,7 @@ On starting the guest, an 800x600 frame buffer device should be added to the gue
 #### Additional configuration options
 By default a PS2 mouse is created in the guest. This is the only supported mouse for older versions of Windows/FreeBSD. Newer versions support the XHCI mouse which works much better. The improved mouse can be enabled by adding the following config:
 ```
-mouse="yes"
+xhci_mouse="yes"
 ```
 
 If you want VNC to listen on a specific host IP address, specify the following option:
@@ -59,4 +59,9 @@ Please note, only the following resolutions are supported at the moment:
 1024 x 768
 800 x 600
 640 x 480
+```
+
+The following option will cause bhyve to pause boot until a client connects to the VNC session. This can be useful for guest installs when a key needs to be pressed early in the boot process.
+```
+graphics_wait="yes"
 ```
