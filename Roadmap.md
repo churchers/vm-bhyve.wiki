@@ -38,6 +38,8 @@ Version 1.1 has been started in GitHub master, with the current main changes bei
 
 ### Future Plans
 
- - [ ] <del>The most imminent plans will be for the inclusion of UEFI graphics support when that arrives in bhyve. This should  allow access to the vga console for UEFI guests such as Windows.</del>. UEFI graphics with VNC is now supported in the latest 1.1 code.
+ - [ ] <del>The most imminent plans will be for the inclusion of UEFI graphics support when that arrives in bhyve. This should  allow access to the vga console for UEFI guests such as Windows.</del>.
+
+UEFI graphics with VNC is now supported in the latest 1.1 code.
 
  - [ ] <del>Unfortunately using `grub-bhyve` via the current method doesn't look like a viable solution in the long term. A user who has access to the guest console can reboot to the loader, and then browse the host file system. UEFI still seems to be the end goal for running guests in a real environment where secure separation between the host & guest in required.</del> Both bhyveload & grub are fully supported and can continue to be used for FreeBSD or grub based guests. However, with the new UEFI graphics support, the majority of operating systems that support UEFI can be booted and installed fully in UEFI mode, using the VNC console. Users have the ability to choose between the old loader method (which may boot faster), or UEFI which provides remote console access.
