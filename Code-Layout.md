@@ -10,10 +10,6 @@ All functionality is stored in the library files, normally stored in `/usr/local
 
 This contains a few case statements that work out the command requested by the user, and run the appropriate function. This file also contains the function that parses global `vm` options.
 
-#### ./lib/vm-common
-
-This contains various common utility functions. Commonly used functions such as `__err` and `__log` are stored here.
-
 #### ./lib/vm-config
 
 The functions that parse configuration files and return config variables. We have a simple config loader, that reads a config file and stores it in a global variable. The `__config_get` function looks through this global variable for the requested setting and returns it if found. Due to the small amount of code in this file, it may eventually be moved to `vm-common`.
@@ -45,6 +41,10 @@ All code to handle `vm switch ...` commands lives in this file. This also contai
 #### ./lib/vm-sysrc
 
 Functions that handle updating configuration files using sysrc. Sometimes we need to append a value into an existing configuration setting, or remove it, which is handled by functions in this file. As with `vm-config` this is short enough that we may fold this into `vm-common` eventually.
+
+#### ./lib/vm-util
+
+This contains various common utility functions. Commonly used functions such as `util::err` and `util::log` are stored here.
 
 #### ./lib/vm-zfs
 
