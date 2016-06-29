@@ -132,3 +132,13 @@ To exit the bootloader, either enter the correct boot commands manually to boot 
     guest="linux"
     loader="grub"
     grub_run_partition="msdos1"
+
+### VyOS
+
+OPTS of disk sector size is required otherwise installer will printout error message.
+
+    loader="grub"
+    disk0_opts="sectorsize=512"
+    grub_install0="linux /live/vmlinuz console=ttyS0 console=tty0 quiet initrd=/live/initrd.img boot=live nopersistent noautologin nonetworking nouser hostname=vyos"
+    grub_install1="initrd /live/initrd.img"
+    grub_install2="boot"
