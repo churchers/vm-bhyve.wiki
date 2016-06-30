@@ -11,17 +11,13 @@ All variables are accessed using braces - `${_variable}`
 
 ### Functions
 
-All functions start with two underscores
+The majority of functions are prefixed with the name of the library they belong to, as this helps make it obvious where functions are defined.
 
-    __function_name
+    lib::function_name
 
-Where it makes sense, function names also make it clear where they are defined
+We precede most functions with a small description that explains what the function does, and lists arguments and/or return values, unless the code is obvious. We also note when a function modifies global variables with a `@modifies` entry. All local variables should be declared with `local` to make sure no external variables are affected.
 
-    __vm_zfs_* - ./lib/vm-zfs
-    __vm_switch_* - ./lib/vm-switch
-    __config_* - ./lib/vm-config
-
-We preceed all functions with a small description that explains what the function does, and lists arguments and/or return values.
+Private functions are prefixed with `__`.
 
 ### Coding Style
 
@@ -29,9 +25,11 @@ We preceed all functions with a small description that explains what the functio
 
 Any code should be well commented, especially if it's not instantly clear exactly what the code is doing.
 
-##### Indentation
+##### Indentation & Length
 
 All code should be correctly indented, using 4 spaces.
+
+Line length should be kept to a reasonable length, making use of `\` to split code across multiple lines if necessary.
 
 ##### If Statements
 
@@ -49,33 +47,54 @@ If statements are written as follows. If there are multiple statements, there sh
 
 Where appropriate, tests are reduced to one line for brevity and clarity
 
-    [ "check 1" ] && __err "Some error"
-    [ "check 2" ] && __err "Another error"
+    [ "check 1" ] && util::err "Some error"
+    [ "check 2" ] && util::err "Another error"
+
+In order to simply code and help reduce line length, code should be designed to perform a check, then return or exit if appropriate, rather than containing large blocks of code inside if statements, e.g.:
+
+```
+lib::good_function(){
+
+   [ "check err condition" ] && return 1
+
+   main_code_block
+}
+
+lib::bad_function(){
+
+    if [ "check ok condition" ]; then
+
+        main_code_block
+    else
+        return 1
+    fi
+}
+```
 
 ##### Return Values
 
 Where it makes sense, functions return 0 on success, or any other integer on error. For return values we prefer using `setvar`, rather than `$(func)` and `echo`, which requires a subshell. Not using a subshell has been shown to improve performance.
 
-    __good_function(){
+    lib::good_function(){
         local _var="$1"
 
         setvar "${_var}" "return value"
     }
 
-    __bad_function(){
+    lib::bad_function(){
 
         echo "return value"
     }
 
-    _variable=$(__bad_function)
-    __good_function "_variable"
+    _variable=$(lib::bad_function)
+    lib::good_function "_variable"
 
 ##### Case Statements
 
 In general, `;;` should be placed on a new line to improve readability. The exception to this is when each case only contains one line, where adding `;;` on a newline would needlessly increase code length. The function calls should however be lined up.
 
     case "${_variable}" in
-        one)   __func_one ;;
-        two)   __func_two ;;
-        three) __func_three ;;
+        one)   func_one ;;
+        two)   func_two ;;
+        three) func_three ;;
     esac
