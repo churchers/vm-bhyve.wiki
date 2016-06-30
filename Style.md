@@ -47,8 +47,8 @@ If statements are written as follows. If there are multiple statements, there sh
 
 Where appropriate, tests are reduced to one line for brevity and clarity
 
-    [ "check 1" ] && util::err "Some error"
-    [ "check 2" ] && util::err "Another error"
+    [ "check err" ] && util::err "Some error"
+    [ "check ok" ] || util::err "Another error"
 
 In order to simply code and help reduce line length, code should be designed to perform a check, then return or exit if appropriate, rather than containing large blocks of code inside if statements, e.g.:
 
