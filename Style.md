@@ -15,7 +15,7 @@ The majority of functions are prefixed with the name of the library they belong 
 
     lib::function_name
 
-We precede most functions with a small description that explains what the function does, and lists arguments and/or return values, unless the code is obvious. We also note when a function modifies global variables with a `@modifies` entry. All local variables should be declared with `local` to make sure no external variables are affected.
+We precede most functions with a small description that explains what the function does, and lists arguments and/or return values, unless the code is obvious.
 
 Private functions are prefixed with `__`.
 
