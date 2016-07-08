@@ -2,8 +2,17 @@ Windows uses the recent UEFI support in bhyve. This requires a UEFI firmware fil
 
 ### Fetch the firmware, and place it in `.config` directory
 
-    # fetch http://people.freebsd.org/~grehan/bhyve_uefi/BHYVE_UEFI_20151002.fd
+    # fetch http://people.freebsd.org/~grehan/bhyve_uefi/BHYVE_UEFI_20160526.fd
     # mv BHYVE_UEFI_20151002.fd /my/vm/dir/.config/BHYVE_UEFI.fd
+
+> Note, you can now also install the UEFI firmware using the `sysutils/uefi-edk2-bhyve` port.
+> This has a few big dependencies, so I don't recommend building from ports, but the package
+> should make downloading the firmware easy. (`pkg install uefi-edk2-bhyve`)
+>
+> If you are running vm-bhyve 1.1-p1 or later, just installing the port/package should be enough,
+> as we automatically look in the correct place for the firmware. If you're using a previous
+> version of vm-bhyve, you will still need to copy the firmware from `/usr/local/share/uefi-firmwares`
+> to `/my/vm/dir/.config/`
 
 ### Create an unattended Windows installation file
 
