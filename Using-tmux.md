@@ -1,4 +1,4 @@
-If you would prefer to run virtual machines on a tmux session rather than using nmdm/cu, this is now supported in GitHub head.
+If you would prefer to run virtual machines on a tmux session rather than using nmdm/cu, this is now supported in v1.1+
 
 At the moment it requires manually adding the following option to `$vm_dir/.config/system.conf`.
 (This setting defaults to `nmdm`)
