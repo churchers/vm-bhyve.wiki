@@ -3,7 +3,7 @@ On FreeBSD 10 you will need to create an unattended installation ISO for Windows
 ### Fetch the firmware, and place it in `.config` directory
 
     # fetch http://people.freebsd.org/~grehan/bhyve_uefi/BHYVE_UEFI_20160526.fd
-    # mv BHYVE_UEFI_20151002.fd /my/vm/dir/.config/BHYVE_UEFI.fd
+    # mv BHYVE_UEFI_20160526.fd /my/vm/dir/.config/BHYVE_UEFI.fd
 
 > Note, you can now also install the UEFI firmware using the `sysutils/uefi-edk2-bhyve` port.
 > This has a few big dependencies, so I don't recommend building from ports, but the package
