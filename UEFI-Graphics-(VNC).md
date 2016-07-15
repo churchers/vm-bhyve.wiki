@@ -11,7 +11,7 @@ svn co http://svn.freebsd.org/base/projects/bhyve_graphics path/to/dir
 cd path/to/dir
 make BHYVE_SYSDIR=/usr/src -m /usr/src/share/mk
 ```
-You should now be able to replace the original `/usr/sbin/bhyve` executable.
+You should now be able to backup and replace the original `/usr/sbin/bhyve` executable.
 
 #### Get the latest UEFI firmware
 Download the latest UEFI firmware from @grehan, and overwrite the original UEFI firmware that `vm-bhyve` uses.
