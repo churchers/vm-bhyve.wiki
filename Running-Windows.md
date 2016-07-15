@@ -51,3 +51,20 @@ During installation two channels are available on the console (SetupAcc & SetupE
 Once installed, the SAC can be used to view the IP address assigned to the guest. Connect to the console and run `i` to view the interface and IP address.
 
 On a running Windows system, it's also possible to access the full command prompt from the SAC. Once connected to the console, run `cmd` to create a command prompt channel. You can then switch to this channel and log in using administrator details.
+
+### Add Network Drivers
+
+If you are using FreeBSD 11 and performed the install via VNC using a stanard Windows ISO, you may find that the network interface does not appear. This is because most versions of Windows do not contain a driver for the virtio-net interface. The easiest way to install this is to download the virtio-net driver ISO, and boot the guest with this ISO file attached:
+
+    vm stop winguest
+    vm iso http://path.to.the/virtio/installer/virtio-installer.iso
+    vm install winguest virtio-installer.iso
+
+This will start the guest in install mode, so you will need to connect to the VNC console to start booting (unless you have set `graphics_wait="no"` in the guest configuration file). As the virtio installer disc is not bootable, it will boot off the hard drive into your Windows guest. You can then install the virtio-net drivers from the cd as normal.
+
+The alternative method is to attach the iso as an additional AHCI device by adding the following to guest configuration:
+This example uses `disk1`, assuming `disk0` is the main OS disk, and that you have no other disks configured.
+
+    disk1_type="ahci-cd"
+    disk1_dev="custom"
+    disk1_name="/full/path/to/virtio-installer.iso"
