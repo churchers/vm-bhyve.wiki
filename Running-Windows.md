@@ -62,7 +62,7 @@ If you are using FreeBSD 11 and performed the install via VNC using a stanard Wi
 
 This will start the guest in install mode, so you will need to connect to the VNC console to start booting (unless you have set `graphics_wait="no"` in the guest configuration file). As the virtio installer disc is not bootable, it will boot off the hard drive into your Windows guest. You can then install the virtio-net drivers from the cd as normal.
 
-The alternative method is to attach the iso as an additional AHCI device by adding the following to guest configuration:
+The alternative method is to attach the ISO as an additional AHCI device by adding the following to guest configuration.
 This example uses `disk1`, assuming `disk0` is the main OS disk, and that you have no other disks configured.
 
     disk1_type="ahci-cd"
