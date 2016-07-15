@@ -1,4 +1,4 @@
-Windows uses the recent UEFI support in bhyve. This requires a UEFI firmware file, and as there is currently no VGA console, we also need an unattended Windows installation ISO. UEFI guests are supported on 10.3-RELEASE and 11-CURRENT.
+On FreeBSD 10 you will need to create an unattended installation ISO for Windows, as there is no VGA console. On FreeBSD 11, you can use VNC to perform the guest installation.
 
 ### Fetch the firmware, and place it in `.config` directory
 
@@ -14,7 +14,7 @@ Windows uses the recent UEFI support in bhyve. This requires a UEFI firmware fil
 > version of vm-bhyve, you will still need to copy the firmware from `/usr/local/share/uefi-firmwares`
 > to `/my/vm/dir/.config/`
 
-### Create an unattended Windows installation file
+### Create an unattended Windows installation file (Required for FreeBSD 10)
 
 You will need to create an unattended installation ISO which includes the `virtio-net` drivers. This requires a few packages installed, but is fairly simple to compete if the instructions are followed carefully. Instructions for this can be found at the following URL:
 
@@ -28,6 +28,15 @@ Once you have the ISO file, move it to your vm-bhyve iso folder
 
     # vm create -t windows mywinguest
     # vm install mywinguest myisofile.iso
+
+> If you are running FreeBSD 11 and want to install via the VNC console, make sure to enable graphics
+> in the guest configuration after creating the guest, but before running the install command. This
+> can be achieved by running `vm configure mywinguest` to open the configuration file, then adding the
+> `graphics="yes"` option.
+>
+> When running in graphics mode, the installer will wait for you to connect to the VNC console before
+> booting the installer. You will see the state as "Locked" in `vm list` output. This is to give you 
+> time to get to the "Press any key to boot from cdrom..." option if it's required.
 
 Installation takes around 25 minutes. The guest will reboot twice during installation, and the third time will boot into Windows. Please note that on the third run, Windows is still installing and may take 10-15 minutes before RDP is accessible. Once installed fully, Windows will request an IP address via DHCP, and RDP access should be available.
 
