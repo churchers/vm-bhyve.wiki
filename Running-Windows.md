@@ -11,7 +11,7 @@ On FreeBSD 10 you will need to create an unattended installation ISO for Windows
 >
 > If you are running vm-bhyve 1.1-p3 or later, just installing the port/package should be enough,
 > as we automatically look in the correct place for the firmware. If you're using a previous
-> version of vm-bhyve, you will still need to copy the firmware from `/usr/local/share/uefi-firmwares`
+> version of vm-bhyve, you will still need to copy the firmware from `/usr/local/share/uefi-firmware`
 > to `/my/vm/dir/.config/`
 
 ### Create an unattended Windows installation file (Required for FreeBSD 10)
