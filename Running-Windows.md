@@ -9,7 +9,7 @@ Windows uses the recent UEFI support in bhyve. This requires a UEFI firmware fil
 > This has a few big dependencies, so I don't recommend building from ports, but the package
 > should make downloading the firmware easy. (`pkg install uefi-edk2-bhyve`)
 >
-> If you are running vm-bhyve 1.1-p1 or later, just installing the port/package should be enough,
+> If you are running vm-bhyve 1.1-p3 or later, just installing the port/package should be enough,
 > as we automatically look in the correct place for the firmware. If you're using a previous
 > version of vm-bhyve, you will still need to copy the firmware from `/usr/local/share/uefi-firmwares`
 > to `/my/vm/dir/.config/`
