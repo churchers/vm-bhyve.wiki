@@ -26,7 +26,7 @@ mv BHYVE_UEFI_20160526.fd /my/vm/path/.config/BHYVE_UEFI.fd
 >
 > If you are running vm-bhyve 1.1-p3 or later, just installing the port/package should be enough,
 > as we automatically look in the correct place for the firmware. If you're using a previous
-> version of vm-bhyve, you will still need to copy the firmware from `/usr/local/share/uefi-firmwares`
+> version of vm-bhyve, you will still need to copy the firmware from `/usr/local/share/uefi-firmware`
 > to `/my/vm/dir/.config/`
 
 #### Update guest configuration
