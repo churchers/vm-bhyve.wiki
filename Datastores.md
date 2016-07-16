@@ -1,4 +1,4 @@
-The master repo on GitHub (1.1-alpha) now contains support for multiple datastores. There is also a new set of commands for managing these.
+vm-bhyve 1.1 now contains support for multiple datastores. There is also a new set of commands for managing these.
 
 Basic configuration works as normal. You create a directory or ZFS dataset for your `vm-bhyve` configuration and guests to use. This is set in `/etc/rc.conf` as normal.
 
