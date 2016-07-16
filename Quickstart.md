@@ -1,6 +1,6 @@
 A simple overview of the commands needed to install vm-bhyve and start a FreeBSD guest.
 
-    1. pkg install vm-bhyve
+    1. pkg install vm-bhyve [grub2-bhyve uefi-edk2-bhyve]
     2. zfs create pool/vm
     3. echo 'vm_enable="YES"' >> /etc/rc.conf
     4. echo 'vm_dir="zfs:pool/vm"' >> /etc/rc.conf
@@ -15,6 +15,8 @@ A simple overview of the commands needed to install vm-bhyve and start a FreeBSD
 
 **Line 1**  
 Install vm-bhvye
+
+Add the grub2-bhyve package if you want Linux grub support, and the UEFI port to run UEFI bootable operating systems, including Windows.
 
 **Line 2**  
 Create a dataset for your virtual machines. If you're not using ZFS, just create a normal directory.
