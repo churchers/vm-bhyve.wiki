@@ -30,18 +30,14 @@ This version has now been branched to 1-0.stable. Ports will be updated with thi
 
 ### Version 1.1
 
-Version 1.1 has been started in GitHub master, with the current main changes being the following:
-
  - [ ] Addition of "datastore" concept and `vm datastore` command set. This allows us to create multiple locations to store virtual machines. Guests can be created on a specific datastore, and we look in all locations when trying to find a guest specified by the user.
  - [ ] Moved "global" configuration into `$vm_dir/.config/system.conf`. For a short while we had both a `switch` and `datastore` configuration file. These are now combined, and we have new `__config` functions that load and access this file, so we don't have to continually resort to `sysrc`.
  - [ ] Removal of `guest` configuration setting. Users will need to make sure they have either `loader="grub"` or `loader="bhyveload"` specified for any guests that need it.
+ - [ ] Support for UEFI graphics via VNC.
 
-### Future Plans
+### Version 1.2
 
- - [ ] <del>The most imminent plans will be for the inclusion of UEFI graphics support when that arrives in bhyve. This should  allow access to the vga console for UEFI guests such as Windows.</del>
+This is the current development version, and has the following new features:
 
-UEFI graphics with VNC is now supported in the latest 1.1 code.
-
- - [ ] <del>Unfortunately using `grub-bhyve` via the current method doesn't look like a viable solution in the long term. A user who has access to the guest console can reboot to the loader, and then browse the host file system. UEFI still seems to be the end goal for running guests in a real environment where secure separation between the host & guest in required.</del>
-
-Both bhyveload & grub are fully supported and can continue to be used for FreeBSD or grub based guests. However, with the new UEFI graphics support, the majority of operating systems that support UEFI can be booted and installed fully in UEFI mode, using the VNC console. Users have the ability to choose between the old loader method (which may boot faster), or UEFI which provides remote console access.
+ - [ ] Support for up to 32 AHCI devices on a single controller. Previously bhyve would add a new AHCI controller for each device. In particular this heavily limited the number of devices that could be attached to a UEFI guest.
+ - [ ] New `vm set` & `vm get` commands to manage global configuration variables. At the moment the only variable available is `console`, but this paves the way to make more basic functionality configurable.
