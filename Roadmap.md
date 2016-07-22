@@ -28,7 +28,7 @@ As of 15th Apr, the current code has been promoted to 1.0-beta. I plan to leave 
 
 This version has now been branched to 1-0.stable. Ports will be updated with this version once I'm happy to take it out of beta. The version number has been simplified to just 1.0, with an additional build number. If any fixes are needed, they will be done on this branch, and if required, updated in ports with a 1.0-pX version number.
 
-### Version 1.1
+### Version 1.1 (Current FreeBSD Ports Version)
 
  - [ ] Addition of "datastore" concept and `vm datastore` command set. This allows us to create multiple locations to store virtual machines. Guests can be created on a specific datastore, and we look in all locations when trying to find a guest specified by the user.
  - [ ] Moved "global" configuration into `$vm_dir/.config/system.conf`. For a short while we had both a `switch` and `datastore` configuration file. These are now combined, and we have new `__config` functions that load and access this file, so we don't have to continually resort to `sysrc`.
