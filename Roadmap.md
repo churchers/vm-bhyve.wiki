@@ -40,6 +40,6 @@ This version has now been branched to 1-0.stable. Ports will be updated with thi
 
 This is the current development version, and has the following new features:
 
- - [ ] Support for up to 32 AHCI devices on a single controller. Previously bhyve would add a new AHCI controller for each device. In particular, this heavily limited the number of devices that could be attached to a UEFI guest.
+ - [ ] Support for up to 32 AHCI devices on a single controller. Previously bhyve would add a new AHCI controller for each device. In particular, this heavily limited the number of devices that could be attached to a UEFI guest. (FreeBSD 12 only)
  - [ ] New `vm set` & `vm get` commands to manage global configuration variables. At the moment the only variable available is `console`, but this paves the way to make more of the basic functionality configurable.
  - [ ] 'Interactive' mode which starts a guest inside a `tmux` session. Unlike normal, the `tmux` session is not detached, providing a similar experience to running in foreground mode. However, the advantage of interactive mode is that the tmux session can be detached, leaving the guest running in the background.
