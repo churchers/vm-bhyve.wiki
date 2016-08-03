@@ -1,7 +1,7 @@
 An overview of the information shown when using the `vm info` and `vm switch info` commands.
 Note that these commands can accept a guestname/switch, but will output details for all guests/switches if one isn't provided.
 
-### vm info guest
+## vm info guest
 
 ```
 ------------------------
@@ -42,7 +42,7 @@ Virtual Machine: fbsd
     bytes-used: 379974656 (362.372M)
 ```
 
-#### Main Details
+### Main Details
 
 ##### State
 Whether the guest is running or not, and the PID of the bhyve process if it is running locally
@@ -61,11 +61,11 @@ The amount of system RAM assigned to this guest
 ##### Memory Resident
 The amount of host memory currently used by this guest.
 
-#### Console Ports
+### Console Ports
 
 This section lists the various console or graphics ports configured for this guest. For com ports it will either show the `/dev/nmdm` device connected, or will list the tmux session if tmux is enabled (1.2 only). For the graphical (vnc) console it will show the IP & port that the VNC server is listening on.
 
-#### Network Interfaces
+### Network Interfaces
 
 ##### Number
 The index of this interface, which relates to the `networkX` configuration options.
@@ -90,7 +90,7 @@ The number of bytes that have been received by this interface.
 ##### Bytes Out
 The number of bytes that have been sent by this interface.
 
-#### Virtual Disk
+### Virtual Disks
 
 ##### Number
 The internal index of this interface, which relates to the `diskX` options in the guest configuration file.
