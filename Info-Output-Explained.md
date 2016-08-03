@@ -76,7 +76,7 @@ The virtual switch this interface is set to connect to.
 ##### Fixed MAC Address
 The MAC address for this interface. We assign a static MAC address to all virtual interfaces at runtime, although this can be changed in the guest configuration file if required.
 ##### Fixed Device
-If this interface has been configured to use a specific `tap` device, this will be shown here.
+If this interface has been configured to use a specific `tap` device, this will be shown here. Sometimes you may need manual control over a network interface, and so do not want one generated dynamically. You can do this by creating an interface manually, then setting the guest to use it with the `networkX_device` guest configuration option.
 ##### Active Device
 This is the `tap` device currently being used by this guest. If a static device has been configured, this should be the same as the fixed device above. By default we dynamically create `tap` devices as runtime and the device created for this interface will be shown here.
 ##### Desc
