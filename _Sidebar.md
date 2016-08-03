@@ -16,6 +16,7 @@
   - [Grub Configuration](https://github.com/churchers/vm-bhyve/wiki/Configuring-Grub-Guests)
   - [Running Windows](https://github.com/churchers/vm-bhyve/wiki/Running-Windows)
   - [UEFI Graphics](https://github.com/churchers/vm-bhyve/wiki/UEFI-Graphics-(VNC))
+  - [Info Output Explained](https://github.com/churchers/vm-bhyve/wiki/Info-Output-Explained)
 
 **Development**
   - [Code Layout](https://github.com/churchers/vm-bhyve/wiki/Code-Layout)
