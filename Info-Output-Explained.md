@@ -106,3 +106,49 @@ The path to this disk image on the host system
 The full size of the disk image in bytes
 ##### Bytes Used
 The number of bytes actually allocated by the guest.
+
+## vm switch info
+
+```
+------------------------
+Virtual Switch: public
+------------------------
+  type: auto
+  ident: bridge0
+  vlan: -
+  nat: -
+  physical-ports: re0
+  bytes-in: 628193006 (599.091M)
+  bytes-out: 1421559466 (1.323G)
+
+  virtual-port
+    device: tap1
+    vm: win2
+```
+
+### Main Details
+
+##### Type
+The type of virtual switch. `auto` means the switch is managed by vm-bhyve and the bridge device is created automatically.
+`manual` switches allow you to use a bridge interface that you configure yourself via `rc.conf`.
+##### Ident
+The actual bridge interface that this switch relates to. Under the hood virtual switches are implemented as simple bridges.
+##### VLAN
+If a VLAN number has been set for the virtual switch, it will be shown here.
+##### NAT
+Whether NAT has been enabled for this virtual switch.
+##### Physical Ports
+A list of the physical network interfaces on the host that have been assigned to this switch. These interfaces will have been added to the bridge by vm-bhyve.
+##### Bytes In
+The number of bytes received by this switch.
+##### Bytes Out
+The number of bytes sent by this switch.
+
+### Virtual Port
+
+A virtual port entry is displayed for each virtual machine that is currently connected to the switch.
+
+##### Device
+The tap device that is connected to this switch.
+##### VM
+This name of the virtual machine that this interface is in use by.
