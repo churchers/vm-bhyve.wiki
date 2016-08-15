@@ -9,20 +9,14 @@ If building from source, graphics support is currently available in 12-CURRENT a
 We do not support running graphics on any version lower than 11.
 
 #### Get the latest UEFI firmware
-Download the latest UEFI firmware from @grehan, and overwrite the original UEFI firmware that `vm-bhyve` uses.
-````
-fetch https://people.freebsd.org/~grehan/bhyve_uefi/BHYVE_UEFI_20160526.fd
-mv BHYVE_UEFI_20160526.fd /my/vm/path/.config/BHYVE_UEFI.fd
-```
+You can install the UEFI firmware using the `sysutils/uefi-edk2-bhyve` port.
+This has a few big dependencies, so I don't recommend building from ports, but the package
+should make downloading the firmware easy. (`pkg install uefi-edk2-bhyve`)
 
-> Note, you can now also install the UEFI firmware using the `sysutils/uefi-edk2-bhyve` port.
-> This has a few big dependencies, so I don't recommend building from ports, but the package
-> should make downloading the firmware easy. (`pkg install uefi-edk2-bhyve`)
->
-> If you are running vm-bhyve 1.1-p3 or later, just installing the port/package should be enough,
-> as we automatically look in the correct place for the firmware. If you're using a previous
-> version of vm-bhyve, you will still need to copy the firmware from `/usr/local/share/uefi-firmware`
-> to `/my/vm/dir/.config/`
+If you are running vm-bhyve 1.1-p3 or later, just installing the port/package should be enough,
+as we automatically look in the correct place for the firmware. If you're using a previous
+version of vm-bhyve, you will still need to copy the firmware from `/usr/local/share/uefi-firmware`
+to `/my/vm/dir/.config/`
 
 #### Update guest configuration
 This has been tested with a Windows virtual machine that was already using the previous UEFI firmware.
@@ -65,7 +59,7 @@ Please note, only the following resolutions are supported at the moment:
 640 x 480
 ```
 
-The following option will cause bhyve to pause boot until a client connects to the VNC session. This can be useful for guest installs when a key needs to be pressed early in the boot process. By default vm-bhyve the is set to `auto`, which causes vm-bhyve to wait on the first boot when run in install mode.
+The following option will cause bhyve to pause boot until a client connects to the VNC session. This can be useful for guest installs when a key needs to be pressed early in the boot process. By default this is set to `auto`, which causes vm-bhyve to wait on the first boot when run in install mode. Setting this to `no` will cause the guest to never wait, even in install mode.
 ```
 graphics_wait="yes"
 ```
