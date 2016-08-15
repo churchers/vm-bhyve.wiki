@@ -3,15 +3,10 @@ As of 27th May, bhyve UEFI now supports a frame buffer device which is accessibl
 #### Update vm-bhyve
 Make sure you are running at least vm-bhyve 1.1
 
-#### Update Bhyve (Not required on FreeBSD 11)
-Download the latest bhyve code and rebuild the bhyve executable. You'll want a reasonably up to date system and src tree.
-This builds very quickly and easily.
-````
-svn co http://svn.freebsd.org/base/projects/bhyve_graphics path/to/dir
-cd path/to/dir
-make BHYVE_SYSDIR=/usr/src -m /usr/src/share/mk
-```
-You should now be able to backup and replace the original `/usr/sbin/bhyve` executable.
+#### Use a supported FreeBSD version
+If building from source, graphics support is currently available in 12-CURRENT and 11-STABLE. If you prefer to use a binary release, you can use the 11.0 release candidate.
+
+We do not support running graphics on any version lower than 11.
 
 #### Get the latest UEFI firmware
 Download the latest UEFI firmware from @grehan, and overwrite the original UEFI firmware that `vm-bhyve` uses.
