@@ -16,7 +16,7 @@ Extract using bsdtar:
     mkdir omnios_iso
     tar -x -C omnios_iso -f OmniOS_Text_Stable_latest.iso
 
-Edit omnios_iso/boot/grub/menu.lst (uncomment serial terminal and comment splashimage):
+Edit omnios_iso/boot/grub/menu.list (uncomment serial terminal and comment splashimage):
 
     #
     # To enable grub serial console to ttya uncomment the following lines
@@ -59,5 +59,7 @@ Start installation
 
     vm install OmniOS_Text_Stable_latest_serial.iso
 
-After finishing installation, you need to run the shell and activate serial console on the installed disk.
-(again in /boot/grub/menu.lst)
+After finishing installation, you need to enter the shell (option in the installation ISO) and activate serial console on the installed disk (again in /boot/grub/menu.lst)
+
+    zfs import rpool
+    vim /rpool/boot/grub/menu.list
