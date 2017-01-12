@@ -15,6 +15,7 @@
   - [Virtual Switches](https://github.com/churchers/vm-bhyve/wiki/Virtual-Switches)
   - [Grub Configuration](https://github.com/churchers/vm-bhyve/wiki/Configuring-Grub-Guests)
   - [Running Windows](https://github.com/churchers/vm-bhyve/wiki/Running-Windows)
+  - [Running OmniOS](https://github.com/churchers/vm-bhyve/wiki/Running-OmniOS)
   - [UEFI Graphics (VNC)](https://github.com/churchers/vm-bhyve/wiki/UEFI-Graphics-(VNC))
   - [Info Output Explained](https://github.com/churchers/vm-bhyve/wiki/Info-Output-Explained)
 
