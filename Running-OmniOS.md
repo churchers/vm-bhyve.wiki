@@ -59,6 +59,8 @@ Start installation
 
     vm install OmniOS_Text_Stable_latest_serial.iso
 
+### Activate serial console after install
+
 After finishing installation, you need to enter the shell (option in the installation ISO) and activate serial console on the installed disk (again in /boot/grub/menu.lst)
 
     zfs import rpool
