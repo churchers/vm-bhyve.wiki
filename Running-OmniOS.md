@@ -11,11 +11,13 @@ http://omnios.omniti.com/wiki.php/Installation
 
 To enable serial console, you need to modify the ISO file.
 Extract using bsdtar:
+
     fetch http://omnios.omniti.com/media/OmniOS_Text_Stable_latest.iso
     mkdir omnios_iso
     tar -x -C omnios_iso -f OmniOS_Text_Stable_latest.iso
 
 Edit omnios_iso/boot/grub/menu.lst (uncomment serial terminal and comment splashimage):
+
     #
     # To enable grub serial console to ttya uncomment the following lines
     # and comment out the splashimage line below
@@ -31,22 +33,31 @@ Edit omnios_iso/boot/grub/menu.lst (uncomment serial terminal and comment splash
     #
 
 Repack ISO file:
+
     cd omnios_iso
     mkisofs -R -b boot/grub/stage2_eltorito -no-emul-boot -boot-load-size 4 -boot-info-table -o ../OmniOS_Text_Stable_latest_serial.iso .
 
 Copy ISO file to store:
+
     mv OmniOS_Text_Stable_latest_serial.iso /path/to/vm/.iso/
 
 ### Start Installation
+
 Create machine
+
     vm create -t windows omnios
+
 Replace uefi="yes" with uefi="csm" in generated omnios.conf
+
     sed -i -e 's,uefi="yes",uefi="csm",g' /path/to/vm/omnios/omnios.conf
+
 Declare guest as generic
+
     echo 'guest="generic"' >> /path/to/vm/omnios/omnios.conf
+
 Start installation
+
     vm install OmniOS_Text_Stable_latest_serial.iso
 
 After finishing installation, you need to run the shell and activate serial console on the installed disk.
 (again in /boot/grub/menu.lst)
-    
