@@ -28,4 +28,4 @@ device will be automatically attached to the virtual switch. If you have already
 the custom device as required you may not want this, so can leave the switch settings out.
 
     network0_type="virtio-net"
-    network0_dev="tap0"
+    network0_device="tap0"
