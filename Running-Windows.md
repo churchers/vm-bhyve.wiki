@@ -71,3 +71,12 @@ This example uses `disk1`, assuming `disk0` is the main OS disk, and that you ha
     disk1_type="ahci-cd"
     disk1_dev="custom"
     disk1_name="/full/path/to/virtio-installer.iso"
+
+### Regarding CPUs
+
+FreeBSD 11 supports a sysctl tunable `hw.vmm.topology.cores_per_package`, which lets you define the grouping of "cpus" and "cores". For example, if you set `hw.vmm.topology.cores_per_package=4` and assign 8 "cpus" to a vm, the vm will see 2 cpus each with 4 cores. 
+
+Note that this setting impacts all vms. However setting it to something other than the default (1) is especially useful for Windows virtualization, as most non-server versions of Windows may support only one or two cpus, but may support many cores.
+
+`hw.vmm.topology.cores_per_package` must be set in /boot/loader.conf (and a reboot to take effect).
+
