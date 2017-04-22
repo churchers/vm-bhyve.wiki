@@ -31,7 +31,7 @@ Once you have the ISO file, move it to your vm-bhyve iso folder
 > If you are running FreeBSD 11 and want to install via the VNC console, make sure to enable graphics
 > in the guest configuration after creating the guest, but before running the install command. This
 > can be achieved by running `vm configure mywinguest` to open the configuration file, then adding the
-> `graphics="yes"` option.
+> `graphics="yes"` option.  
 > Additionally, if you are installing a version of Windows older than Windows 10, you need to set the
 > sectorsize to 512 in the config file. `disk0_opts="sectorsize=512"`
 
