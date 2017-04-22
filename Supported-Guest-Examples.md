@@ -41,6 +41,8 @@ emulation needs to be ahci-hd.
     guest="windows"
     uefi="yes"
     disk0_type="ahci-hd"
+    # if windows < 10, set sectorsize
+    disk0_opts="sectorsize=512"
 
 ### NetBSD
 
