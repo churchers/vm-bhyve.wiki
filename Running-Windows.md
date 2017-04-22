@@ -27,13 +27,16 @@ Once you have the ISO file, move it to your vm-bhyve iso folder
 ### Start Installation
 
     # vm create -t windows mywinguest
-    # vm install mywinguest myisofile.iso
 
 > If you are running FreeBSD 11 and want to install via the VNC console, make sure to enable graphics
 > in the guest configuration after creating the guest, but before running the install command. This
 > can be achieved by running `vm configure mywinguest` to open the configuration file, then adding the
 > `graphics="yes"` option.
->
+> Additionally, if you are installing a version of Windows older than Windows 10, you need to set the
+> sectorsize to 512 in the config file. `disk0_opts="sectorsize=512"`
+
+    # vm install mywinguest myisofile.iso
+
 > When running in graphics mode, the installer will wait for you to connect to the VNC console before
 > booting the installer. You will see the state as "Locked" in `vm list` output. This is to give you 
 > time to get to the "Press any key to boot from cdrom..." option if it's required.
