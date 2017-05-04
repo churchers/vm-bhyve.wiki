@@ -129,11 +129,26 @@ To exit the bootloader, either enter the correct boot commands manually to boot 
     grub_run1="initrd /initramfs-2.6.32-431.el6.x86_64.img"
     grub_run2="boot"
 
-### Debian & Ubuntu
+### Debian & Ubuntu (Grub)
 
     guest="linux"
     loader="grub"
     grub_run_partition="msdos1"
+
+### Debian (UEFI)
+
+    uefi="yes"
+    cpu=2
+    memory=2G
+    network0_type="virtio-net"
+    network0_switch="public"
+    disk0_type="ahci-hd"
+    disk0_name="disk0.img"
+    disk0_size="10G"
+    graphics="yes"
+    xhci_mouse="yes"
+    graphics_res="1024x768"
+    graphics_wait="yes
 
 ### VyOS
 
