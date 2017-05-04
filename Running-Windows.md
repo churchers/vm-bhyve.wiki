@@ -57,7 +57,7 @@ On a running Windows system, it's also possible to access the full command promp
 
 ### Add Network Drivers
 
-If you are using FreeBSD 11 and performed the install via VNC using a stanard Windows ISO, you may find that the network interface does not appear. This is because most versions of Windows do not contain a driver for the virtio-net interface. The easiest way to install this is to download the virtio-net driver ISO, and boot the guest with this ISO file attached:
+If you are using FreeBSD 11 and performed the install via VNC using a standard Windows ISO, you may find that the network interface does not appear. This is because most versions of Windows do not contain a driver for the virtio-net interface. The easiest way to install this is to download the virtio-net driver ISO, and boot the guest with this ISO file attached:
 
     vm stop winguest
     vm iso http://path.to.the/virtio/installer/virtio-installer.iso
