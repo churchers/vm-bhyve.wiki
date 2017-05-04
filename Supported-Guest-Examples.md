@@ -148,7 +148,7 @@ To exit the bootloader, either enter the correct boot commands manually to boot 
     graphics="yes"
     xhci_mouse="yes"
     graphics_res="1024x768"
-    graphics_wait="yes
+    graphics_wait="yes"
 
 ### VyOS
 
