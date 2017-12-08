@@ -55,19 +55,48 @@ emulation needs to be ahci-hd.
 
 ### OpenBSD
 
-The example below is for OpenBSD 5.9 amd64, as the install command
-contains the version number and architecture. I have run 5.7 successfully
+The example below is for OpenBSD 6.2 amd64, as the install command
+contains the version number and architecture. I have run 5.2 successfully
 and other versions should work fine as long as the version number in 
 the install command is updated. i386 guests are also reported to work, again
 provided the install command is updated as required.
 
-    guest="generic"
     loader="grub"
-    grub_install0="kopenbsd -h com0 /5.9/amd64/bsd.rd"
-    grub_run1="boot"
-    grub_run_partition="openbsd1"
+    cpu=1
+    memory=256M
+    network0_type="virtio-net"
+    network0_switch="public"
+    disk0_type="virtio-blk"
+    disk0_name="disk0.img"
+    grub_install0="kopenbsd -h com0 /6.2/amd64/bsd.rd"
     grub_run0="kopenbsd -h com0 -r sd0a /bsd"
-    grub_run1="boot"
+    bhyve_options="-w"
+
+### resflash
+
+resflash is a resilient OpenBSD image for USB flash memory. I is also great as virtual networking appliance.
+The example below is for resflash 20171202_1952 amd64.
+
+    loader="grub"
+    cpu=1
+    memory=256M
+    network0_type="virtio-net"
+    network0_switch="public"
+    disk0_type="virtio-blk"
+    disk0_name="disk0.img"
+    grub_run_partition="openbsd4"
+    grub_run0="kopenbsd -h com0 -r sd0d /bsd"
+    bhyve_options="-w"
+
+To get up and running run the following commands:
+
+    vm create -t resflash resflash-vm
+    vm configure resflash-vm
+    cd /my/vm/resflash-vm
+    fetch https://stable.rcesoftware.com/pub/resflash/6.2/amd64/install/resflash-amd64-com0-115200-20171202_1952.img.gz
+    gunzip resflash-amd64-com0-115200-20171202_1952.img.gz
+    mv resflash-amd64-com0-115200-20171202_1952.img disk0.img
+    vm -f start resflash-vm
 
 ### Alpine Linux
 
