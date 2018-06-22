@@ -2,13 +2,13 @@ vm-bhyve has built in support for the `grub2-bhyve` software, which is capable o
 
 In order for a guest to use the `grub2-bhyve` loader, you need to set `loader="grub"` in the guest configuration file.
 
-The grub loader is run on the guest console, so while the guest is in the `Bootloader` state, you can access it using the standard `vm console guest` command.
+The grub loader is run on the guest console, so while the guest is in the `Bootloader` state, you can access it using the standard `vm console guest` command. If you start a guest in foreground or interactive (tmux only) mode, you will be placed directly in the grub loader as soon as the guest starts.
 
 ### No configuration
 
-If you do not specify any grub configuration at all, `grub2-bhyve` will look for a `/boot/grub/grub.cfg` GRUB2 file in the guest. If this file exists it will be processed, which in most cases means you will be shown a boot menu with a choice of options.
+If you do not specify any grub configuration at all, `grub2-bhyve` will look for a `/boot/grub/grub.cfg` GRUB2 file in the guest on hd0, partition 1. If this file exists it will be processed, which in most cases means you will be shown a boot menu with a choice of options.
 
-If no GRUB2 configuration file is found, grub2-bhyve will just drop to the `grub>` cli. You can access this using `vm console guest` to enter grub commands manually.
+If no GRUB2 configuration file is found, grub2-bhyve will just drop to the `grub>` cli.
 
 ### grub.cfg GRUB2 config file in the guest, non standard location.
 
