@@ -4,7 +4,7 @@ Below are some basic instructions for setting up a NAT host with pf for use with
 
 ## Host configuration
 
-In this example I have chosen to use the 192.168.8.x network for my guests, with 192.168.8.1 as the gateway.
+In this example I have chosen to use the `192.168.8.x` network for my guests, with `192.168.8.1` as the gateway.
 
 We need to enable gateway functionality, so that the host can relay packets between the public and NAT networks. We also need to turn on the pf service.
 
@@ -50,3 +50,18 @@ You should now be ready to configure guests to use this virtual switch and start
     1 packets transmitted, 1 packets received, 0.0% packet loss
     round-trip min/avg/max/stddev = 12.199/12.199/12.199/0.000 ms
     root@test:~ #
+
+### DHCP / dnsmasq
+
+Providing DHCP to the guests can be achieved using `dnsmasq`. This will need to be installed from ports. A simple config such as below should be enough, based on the same situation as above with the virtual switch called `public` and a `192.168.8.x` network range.
+
+    port=0
+    domain-needed
+    no-resolv
+    except-interface=lo0
+    bind-interfaces
+    local-service
+    dhcp-authoritative
+
+    interface=vm-public
+    dhcp-range=192.168.8.10,192.168.8.254
