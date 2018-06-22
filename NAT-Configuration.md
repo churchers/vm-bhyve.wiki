@@ -15,7 +15,7 @@ We can now create a NAT rule in `/etc/pf.conf` to match packets on our private n
 
     nat on em0 from {192.168.8.0/24} to any -> (em0)
 
-At this point it's easiest to restart the machine, although you can start pf and enable forwarding using `sysctl` manually if preferred.
+At this point you can restart the host, or start pf and enable forwarding using `sysctl` manually if preferred.
 
     # sysctl net.inet.ip.forwarding=1
     # service pf start
