@@ -43,7 +43,9 @@ This is the current development version, and has the following new features:
  - [ ] Support for up to 32 AHCI devices on a single controller. Previously bhyve would add a new AHCI controller for each device. In particular, this heavily limited the number of devices that could be attached to a UEFI guest. (FreeBSD 12 only)
  - [ ] New `vm set` & `vm get` commands to manage global configuration variables. At the moment the only variable available is `console`, but this paves the way to make more of the basic functionality configurable.
  - [ ] 'Interactive' mode which starts a guest inside a `tmux` session. Unlike normal, the `tmux` session is not detached, providing a similar experience to running in foreground mode. However, the advantage of interactive mode is that the tmux session can be detached, leaving the guest running in the background.
- - [ ] `vm send/recv` to send a ZFS based guest from one machine to another over the network. A full snapshot is sent first, and then the guest is only down as long as it takes to shutdown/send incremental snapshot/boot.
+ - [ ] Partial command support so for example, commands such as `vm sw l` can be used to list virtual switches.
  - [ ] 1.2 now defaults to a UTC clock for all guests unless specifically disabled. This seems more consistent and predictable.
  - [ ] "media" datastores. If you have a directory full of ISO images, it makes little sense to copy those all to `$vm_dir/.iso`. Now you can just add that directory as a media datastore and we will look for ISO files there. When running the install command we also accept a full path to an ISO, and will look in the current directory.
  - [ ] The `vm start` command can now start multiple guests at the same time.
+ - [ ] Reworked virtual switches. Bridges are now named after the switch and code has been modularised
+ - [ ] Better support for virtio-console devices
