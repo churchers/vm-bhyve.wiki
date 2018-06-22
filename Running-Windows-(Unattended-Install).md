@@ -1,4 +1,4 @@
-On FreeBSD 10 you will need to create an unattended installation ISO for Windows, as there is no VGA console. On FreeBSD 11, you can use VNC to perform the guest installation.
+On FreeBSD 10 you will need to create an unattended installation ISO for Windows, as there is no VGA console. Below are instructions on how to create an unattended install. Please note these instructions are now old; Most users are recommended to use the VNC support on FreeBSD 11+, and an `e1000` network adapter. This allows graphical installation using a standard install ISO.
 
 ### Fetch the firmware, and place it in `.config` directory
 
