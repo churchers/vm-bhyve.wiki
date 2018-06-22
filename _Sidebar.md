@@ -13,6 +13,7 @@
   - [Network Interfaces](https://github.com/churchers/vm-bhyve/wiki/Virtual-Network-Interfaces)
   - [Datastores](https://github.com/churchers/vm-bhyve/wiki/Datastores)
   - [Virtual Switches](https://github.com/churchers/vm-bhyve/wiki/Virtual-Switches)
+  - [NAT](https://github.com/churchers/vm-bhyve/wiki/NAT-Configuration)
   - [Grub Configuration](https://github.com/churchers/vm-bhyve/wiki/Configuring-Grub-Guests)
   - [Running Windows](https://github.com/churchers/vm-bhyve/wiki/Running-Windows)
   - [Running OmniOS](https://github.com/churchers/vm-bhyve/wiki/Running-OmniOS)
