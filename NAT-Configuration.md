@@ -6,7 +6,7 @@ Below are some basic instructions for setting up a NAT host with pf for use with
 
 In this example I have chosen to use the `192.168.8.x` network for my guests, with `192.168.8.1` as the gateway.
 
-We need to enable gateway functionality, so that the host can relay packets between the public and NAT networks. We also need to turn on the pf service.
+We need to enable gateway functionality, so that the host can relay packets between the public and NAT networks. We also need to turn on the pf service. This is done in `/etc/rc.conf`
 
     gateway_enable="yes"
     pf_enable="yes"
