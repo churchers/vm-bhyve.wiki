@@ -31,6 +31,13 @@ We now need to create a switch that we can attach the guests to. This switch sho
 
 You should now be ready to configure guests to use this virtual switch and start them.
 
+Guest config -
+
+    network0_type="virtio-net"
+    network0_switch="public"
+
+Testing local and external network connectivity in the guest -
+
     root@test:~ # cat /etc/rc.conf
     ...
     ifconfig_vtnet0="192.168.8.2/24"
