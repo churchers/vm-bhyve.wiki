@@ -70,5 +70,5 @@ Providing DHCP to the guests can be achieved using `dnsmasq`. This will need to 
     local-service
     dhcp-authoritative
 
-    interface=vm-public
+    interface=bridge0
     dhcp-range=192.168.8.10,192.168.8.254
