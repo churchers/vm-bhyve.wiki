@@ -2,15 +2,16 @@
 
 When configuring a guest, you can specify the name of the switch to connect each interface to. When a guest is started, a virtual ethernet (`tap`) device is created, and it will be automatically added as a member of the specified virtual switch.
 
-In the background, each virtual switch relates to a simple `bridge` interface on the system. `vm-bhyve` keeps track of which bridge each switch relates to (using the `ifconfig` groups feature) and uses this information to attach each tap interface to the correct bridge.
+In the background, each virtual switch relates to a simple `bridge` interface on the system. `vm-bhyve` keeps track of which bridge each switch relates to (using the `ifconfig` groups feature) and uses this information to attach each tap interface to the correct bridge. If a switch name is less than 12 characters, the interface is called `vm-{name}`, which can be very useful when configuring other tools such as pf/dnsmasq.
 
 ### Viewing information about virtual switches
 
 You can view a list of switches and some basic details using the `list` command.
 
     # vm switch list
-    NAME            TYPE       IDENT       VLAN      NAT          PORTS
-    public          auto       bridge0     -         -            re0
+    NAME    TYPE      IFACE      ADDRESS         PRIVATE  MTU  VLAN  PORTS
+    public  standard  vm-public  192.168.8.1/24  no       -    -     -
+
 
 You can also view more detailed information, and connected guests using the `info` command.
 
