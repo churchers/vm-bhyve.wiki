@@ -2,7 +2,7 @@
 
 When configuring a guest, you can specify the name of the switch to connect each interface to. When a guest is started, a virtual ethernet (`tap`) device is created, and it will be automatically added as a member of the specified virtual switch.
 
-In the background, each virtual switch relates to a simple `bridge` interface on the system. `vm-bhyve` keeps track of which bridge each switch relates to (using the `ifconfig` description field) and uses this information to attach each tap interface to the correct bridge.
+In the background, each virtual switch relates to a simple `bridge` interface on the system. `vm-bhyve` keeps track of which bridge each switch relates to (using the `ifconfig` groups feature) and uses this information to attach each tap interface to the correct bridge.
 
 ### Viewing information about virtual switches
 
@@ -11,7 +11,6 @@ You can view a list of switches and some basic details using the `list` command.
     # vm switch list
     NAME            TYPE       IDENT       VLAN      NAT          PORTS
     public          auto       bridge0     -         -            re0
-    nat             auto       bridge1     -         yes          -
 
 You can also view more detailed information, and connected guests using the `info` command.
 
@@ -61,16 +60,6 @@ This command assumes you have already created `bridge0` manually. When run `vm-b
 
 ### NAT
 
-NAT can be enabled on a virtual switch using the following command
+Please see the Wiki page below for details on how to configure NAT.
 
-    # vm switch nat public on
-
-When NAT is enabled, the following is done:
-
-* A `172.16.X.1` IP address is assigned to the bridge, where `X` in the bridge interface number.
-* A `$vm_dir/.config/pf-nat.conf` file is created which contains pf nat rules for this bridge. We also automatically add an include statement to `/etc/pf.conf` pointing to this file.
-* A sample dnsmasq file is created in `/usr/local/etc/dnsmasq.conf.bhyve`. NAT should work without this, however if you want guests to be able to use DHCP to obtain an IP address, move this file to `/usr/local/etc/dnsmasq.conf` or merge it with your existing configuration.
-
-To disable NAT, just switch it off
-
-    # vm switch nat public off
+https://github.com/churchers/vm-bhyve/wiki/NAT-Configuration
