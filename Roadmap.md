@@ -1,7 +1,7 @@
 ### Version 1.3 (Dev)
 
  - [ ] User control over slot/function used for passthru devices, as well as the ability to configure the slot vm-bhyve should start at for automatic devices.
-- [ ] Ability to control wired memory via `wired_memory="yes"`. Note that it is no longer possible to use `bhyve_options="-S"` for this purpose. That option still exists but we no longer scan it for `-S` in order to pass the same option to bhyveload.
+- [ ] Ability to control wired memory via `wired_memory="yes"`. Note that it is no longer possible to use `bhyve_options="-S"` for this purpose. `bhyve_options` still exists but we no longer scan it for `-S` in order to pass the same option to bhyveload.
 - [ ] Control over CPU topology using new bhyve CPU syntax. As far as I am aware, this will require a FreeBSD 12 host.
 
 ### Version 1.2 (Current FreeBSD Ports Version)
