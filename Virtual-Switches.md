@@ -55,7 +55,7 @@ To remove a vlan number from a virtual switch, just set it to 0
 
 Sometimes you may want to configure a `bridge` interface manually, if you want to use functionality not supported  directly by `vm-bhyve`. In this case you can create a `bridge` interface manually in `/etc/rc.conf`, then import this into vm-bhyve.
 
-    # vm switch import customswitch bridge0
+    # vm switch add -t manual -b bridge0 customswitch
 
 This command assumes you have already created `bridge0` manually. When run `vm-bhyve` will assign a description to the bridge interface. This means that if a guest has `networkX_switch="customswitch"` specified in the configuration, it will have that interface connected to your custom bridge.
 
