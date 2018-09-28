@@ -164,6 +164,11 @@ To exit the bootloader, either enter the correct boot commands manually to boot 
     loader="grub"
     grub_run_partition="msdos1"
 
+In addition, if you require Ubuntu 14.04, you also need to add the following otherwise it will sit at the grub prompt :
+
+    grub_run_dir="/grub"
+    grub_run_file="grub.cfg"
+
 ### Debian (UEFI)
 
     uefi="yes"
