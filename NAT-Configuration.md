@@ -24,7 +24,8 @@ At this point you can restart the host, or start pf and enable forwarding using 
 
 We now need to create a switch that we can attach the guests to. This switch should be assigned an IP address from our NAT range that can be used as the gateway in our guests. I've called this `public`, which is the default switch name used in all `vm-bhyve` examples, although you may want to use a name that's meaningful in your environment.
 
-    # vm switch create -a 192.168.8.1/24 public
+    # vm switch create -a 192.168.8.1/24 public     <-- if creating a new switch
+    # vm switch address public 192.168.8.1/24       <-- if you already have a switch you want to use
     # vm switch list
     NAME    TYPE      IDENT  ADDRESS         PRIVATE  MTU  VLAN  PORTS
     public  standard  -      192.168.8.1/24  no       -    -     -
