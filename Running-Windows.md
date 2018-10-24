@@ -42,7 +42,7 @@ While the `e1000` network adapter works out of the box and allows the guest to g
 
 Some versions of Windows (most desktop versions) do not support more than one physical CPU. By default, bhyve configures every virtual CPU and a separate package.
 
-The `hw.vmm.topology.cores_per_package` sysctl can be modified to tell bhyve to create multiple cores per CPU, rather than separate pacakges. For example, setting this sysctl to 4 will cause a guest with 8 vCPUs to have 2 x 4 core packages.
+The `hw.vmm.topology.cores_per_package` sysctl can be modified to tell bhyve to create multiple cores per CPU, rather than separate packages. For example, setting this sysctl to 4 will cause a guest with 8 vCPUs to have 2 x 4 core packages.
 
 `hw.vmm.topology.cores_per_package` must be set in /boot/loader.conf (and a reboot to take effect).
 
