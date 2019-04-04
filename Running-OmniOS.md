@@ -1,67 +1,73 @@
-On FreeBSD 10 you will need to create a modified OmniOS ISO with enabled serial console, as there is no VGA console. On FreeBSD 11, you can use VNC to perform the guest installation.
+OmniOS developmented is continued as OmniOSce with support from the OmniOS
+Community and Foundation. There is no need to modify the installation medium
+anymore, which was required by an older OmniOS release (checkout older revisions
+of this page).
 
-### Fetch the firmware, and place it in `.config` directory
-    fetch https://people.freebsd.org/~grehan/bhyve_uefi/BHYVE_UEFI_CSM_20151002.fd
-    mv BHYVE_UEFI_CSM_20151002.fd /my/vm/dir/.config/BHYVE_UEFI_CSM.fd
+## Download the latest release
 
-### Download and modify OmniOS ISO
+Stable releases come out approximately every six months and are supported for a
+year after release. It's recommended to checkout the official [OmniOSce download
+page](https://omniosce.org/download.html).
 
-OmniOS Download Webpage:
-http://omnios.omniti.com/wiki.php/Installation
+```
+vm iso https://downloads.omniosce.org/media/stable/omniosce-r151028b.iso
+```
 
-To enable serial console, you need to modify the ISO file.
-Extract using bsdtar:
+## Start the installation
 
-    fetch http://omnios.omniti.com/media/OmniOS_Text_Stable_latest.iso
-    mkdir omnios_iso
-    tar -x -C omnios_iso -f OmniOS_Text_Stable_latest.iso
+```
+vm create omniosce
+```
 
-Edit omnios_iso/boot/grub/menu.list (uncomment serial terminal and comment splashimage):
+It is required to use the `uefi-csm` loader and modify the `start_slot` and
+`install_slot`. OmniOSce also supports the `virtio-net` driver, which provides
+much better performance than the `e1000` one:
 
-    #
-    # To enable grub serial console to ttya uncomment the following lines
-    # and comment out the splashimage line below
-    # WARNING: do not enable grub serial console when BIOS console serial
-    #       redirection is active.
-    serial --unit=0 --speed=9600
-    terminal serial
-    #
-    # Uncomment the following line to enable GRUB splashimage on console
-    #splashimage /boot/grub/splash.xpm.gz
-    #foreground F7FBFF
-    #background 333333
-    #
+```
+loader="uefi-csm"
 
-Repack ISO file:
+install_slot=3
+start_slot=4
 
-    cd omnios_iso
-    mkisofs -R -b boot/grub/stage2_eltorito -no-emul-boot -boot-load-size 4 -boot-info-table -o ../OmniOS_Text_Stable_latest_serial.iso .
+network0_type="virtio-net"
+```
 
-Copy ISO file to store:
+Start the installation, and follow the instructions based on the installer or on
+the [OmniOSce installation walk-through](https://omniosce.org/setup/freshinstall.html).
 
-    mv OmniOS_Text_Stable_latest_serial.iso /path/to/vm/.iso/
+```
+vm install omniosce omniosce-r151028b.iso
+```
 
-### Start Installation
+Connect to the serial console to follow the installation walk-through:
 
-Create machine
+```
+vm console omniosce
+```
 
-    vm create -t windows omnios
+## Configure serial console in OmniOSce
 
-Replace uefi="yes" with uefi="csm" in generated omnios.conf
+The OmniOSce loader need to be configured to provide serial console output.
+Otherwise you will not be able to access the console via bhyve. Also the
+UEFI-CSM firmware doens't work well with VNC and the OmniOSce loader. So it's
+required to change the following config in OmniOSce:
 
-    sed -i -e 's,uefi="yes",uefi="csm",g' /path/to/vm/omnios/omnios.conf
+The last installer step allow you to get a shell prompt to customize your
+installation, use this menu entry: **Shell (for post-install ops on /mnt**.
 
-Declare guest as generic
+![OmniOSce installer postmenu](https://omniosce.org/assets/images/install/r26/postmenu.png?raw=true)
 
-    echo 'guest="generic"' >> /path/to/vm/omnios/omnios.conf
+The first line configures loader to use the serial console only and the remaining
+commands change the default OS console to ttya.
 
-Start installation
+```
+echo -h > /mnt/boot/config
+```
 
-    vm install OmniOS_Text_Stable_latest_serial.iso
-
-### Activate serial console after install
-
-After finishing installation, you need to enter the shell (option in the installation ISO) and activate serial console on the installed disk (again in /boot/grub/menu.lst)
-
-    zfs import rpool
-    vim /rpool/boot/grub/menu.list
+```
+cat << EOM > /mnt/boot/conf.d/serial
+console="ttya,text"
+os_console="ttya"
+ttya-mode="115200,8,n,1,-"
+EOM
+```
