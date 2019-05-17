@@ -2,8 +2,8 @@ A simple overview of the commands needed to install vm-bhyve and start a FreeBSD
 
     1. pkg install vm-bhyve [grub2-bhyve uefi-edk2-bhyve]
     2. zfs create pool/vm
-    3. echo 'vm_enable="YES"' >> /etc/rc.conf
-    4. echo 'vm_dir="zfs:pool/vm"' >> /etc/rc.conf
+    3. sysrc vm_enable="YES"
+    4. sysrc vm_dir="zfs:pool/vm"
     5. vm init
     6. cp /usr/local/share/examples/vm-bhyve/* /mountpoint/for/pool/vm/.templates/
     7. vm switch create public
