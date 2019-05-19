@@ -99,6 +99,29 @@ To get up and running run the following commands:
     vm -f start resflash-vm
 
 ### Alpine Linux
+A tricky thing about Alpine is that the files on the install CD are named with a different suffix for each Alpine flavor.  The base names are `vmlinuz-[suffix]` and `initramfs-[suffix]`. Adjust your vm `.conf` file accordingly:
+
+| Alpine flavor | suffix |
+| --- | --- |
+| standard | vanilla |
+| virtual | virt |
+
+Template for Alpine Virtual:
+```
+loader="grub"
+cpu=1
+memory=512M
+network0_type="virtio-net"
+network0_switch="public"
+disk0_type="virtio-blk"
+disk0_name="disk0.img"
+grub_install0="linux /boot/vmlinuz-virt initrd=/boot/initramfs-virt alpine_dev=cdrom:iso9660 modules=loop,squashfs,sd-mod,usb-storage,sr-mod"
+grub_install1="initrd /boot/initramfs-virt"
+grub_run0="linux /boot/vmlinuz-virt root=/dev/vda3 modules=ext4"
+grub_run1="initrd /boot/initramfs-virt"
+```
+
+Legacy template:
 
     guest="linux"
     loader="grub"
