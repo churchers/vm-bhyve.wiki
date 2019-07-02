@@ -52,3 +52,12 @@ On FreeBSD 12, when using vm-bhyve 1.3, it's possible to control CPU topology fo
     cpu_sockets=2
     cpu_cores=4
     cpu_threads=1
+
+## About NVME Support
+As FreeBSD 12.0R, bhyve support NVME emulation. For Windows 10 to install/boot from NVME, currently(2019/07/02) you have apply the following
+patch https://github.com/freebsd/freebsd/commit/f04fbdcb9dc721ef70747b8904dec150865a47ef , Otherwise Windows installer will not see the NVME device during installion stage.
+and for the vm-bhyve configure, follow the following options: -
+
+    disk0_type="nvme"
+    disk0_name="disk0.img"
+    disk0_opts="maxq=16,qsz=8,ioslots=1,sectsz=512,ser=ABCDEFGH"
