@@ -216,3 +216,17 @@ OPTS of disk sector size is required otherwise installer will printout error mes
     grub_install0="linux /live/vmlinuz console=ttyS0 console=tty0 quiet initrd=/live/initrd.img boot=live nopersistent noautologin nonetworking nouser hostname=vyos"
     grub_install1="initrd /live/initrd.img"
     grub_install2="boot"
+
+### RouterOS(CHR)
+As of [this discussion](https://forum.mikrotik.com/viewtopic.php?t=135648), We can run CHR version of RouterOS within bhyve.  
+Below is a config example.
+
+    loader="grub"
+    cpu=2
+    memory="4G"
+    network0_type="virtio-net"
+    network0_switch="wan"
+    disk0_type="virtio-blk"
+    disk0_name="chr-6.44.5.img"
+    grub_run0="linux /boot/vmlinuz-64 crashkernel=16M"
+    grub_run1="initrd /boot/initrd.rgz"
