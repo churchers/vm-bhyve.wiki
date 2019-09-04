@@ -6,7 +6,7 @@ First of all you will need to make sure you have the UEFI firmware if not alread
 
 ## Guest Configuration
 
-Create a guest using the Windows template. This guest defaults to 2 cpus and 2GB of memory. It also uses an `e1000` Intel network adapter which is support by Windows out-of-the-box. Use the `vm configure guest` command if you would like to change also configuration options.
+Create a guest using the Windows template. This guest defaults to 2 cpus and 2GB of memory. It also uses an `e1000` Intel network adapter which is supported by Windows out-of-the-box. Use the `vm configure guest` command if you would like to change also configuration options.
 
 > Note that if you are running a version of Windows older than Windows 10, you will need to set the disk sector size to 512 using the `disk0_opts="sectorsize=512"` option.
 
