@@ -230,3 +230,15 @@ Below is a config example.
     disk0_name="chr-6.44.5.img"
     grub_run0="linux /boot/vmlinuz-64 crashkernel=16M"
     grub_run1="initrd /boot/initrd.rgz"
+
+### Gentoo
+Using /boot instead of /isolinux on this ticket https://github.com/churchers/vm-bhyve/issues/186
+    loader="grub"
+    cpu=1
+    memory=256M
+    grub_install0="linux /boot/gentoo root=/dev/ram0 init=/linuxrc  dokeymap looptype=squashfs loop=/image.squashfs  cdroot"
+    grub_install1="initrd /boot/gentoo.igz"
+    network0_type="virtio-net"
+    network0_switch="public"
+    disk0_type="virtio-blk"
+    disk0_name="disk0.img"
