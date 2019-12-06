@@ -243,3 +243,16 @@ Using /boot instead of /isolinux on this ticket https://github.com/churchers/vm-
     network0_switch="public"
     disk0_type="virtio-blk"
     disk0_name="disk0.img"
+
+Here is the working config after install.
+    
+    loader="grub"
+    cpu=1
+    memory=1024M
+    network0_type="virtio-net"
+    network0_switch="public"
+    disk0_type="virtio-blk"
+    disk0_name="disk0.img"
+    network0_mac="58:9c:fc:0e:4b:da"
+    grub_run_partition="2"
+    grub_run_dir="/grub"
