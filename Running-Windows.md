@@ -62,3 +62,17 @@ and for the vm-bhyve configure, follow the following options: -
     disk0_type="nvme"
     disk0_name="disk0.img"
     disk0_opts="maxq=16,qsz=8,ioslots=1,sectsz=512,ser=ABCDEFGH"
+
+You can even install Guest to physical NVMe Disk without a virtual disk. here is an exmaple
+
+    loader="uefi"
+    graphics="yes"
+    xhci_mouse="yes"
+    cpu=2
+    memory=8G
+    network0_type="e1000"
+    network0_switch="lan"
+    utctime="no"
+    passthru0="4/0/0"
+
+4/0/0 is a passthru NVMe SSD.
