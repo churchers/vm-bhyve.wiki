@@ -256,3 +256,17 @@ Here is the working config after install.
     network0_mac="58:9c:fc:0e:4b:da"
     grub_run_partition="2"
     grub_run_dir="/grub"
+
+
+### OpenWRT
+OpenWRT x86/64 can run with uefi-csm firmware.  
+below is a config example. just download the lastest disk image and put it to vm folder.  
+after startup vm, you can access console by ```vm console VM``` 
+
+    loader="uefi-csm"
+    cpu=2
+    memory=512M
+    network0_type="e1000"
+    network0_switch="public"
+    disk0_type="ahci-hd"
+    disk0_name="openwrt-19.07.1-x86-64-combined-ext4.img"
