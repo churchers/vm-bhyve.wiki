@@ -45,6 +45,25 @@ Connect to the serial console to follow the installation walk-through:
 vm console omniosce
 ```
 
+## Fix for "internal error: Argument out of domain"
+When installing OmniOS with a disk image backed by a file i get
+the following error (February 2020):
+```
+Creating root pool with: zpool create -f rpool   c1t0d0
+internal error: Argument out of domain
+```
+
+To fix this issue, i need to create the pool with a different `ashift` argument:
+
+  - select `3  Shell (for manual rpool creation)`
+  - create the pool: `zpool create -o ashift=12 rpool  c1t0d0`
+  - back to the install menu: `exit`
+  - proceed the installation `2  Install OmniOS straight on to a preconfigured rpool`
+
+[illumos bug tracker](https://www.illumos.org/issues/12237)
+
+[pending fix](https://code.illumos.org/c/illumos-gate/+/347/1/usr/src/lib/libzfs/common/libzfs_pool.c)
+
 ## Configure serial console in OmniOSce
 
 The OmniOSce loader need to be configured to provide serial console output.
