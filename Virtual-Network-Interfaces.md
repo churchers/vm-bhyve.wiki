@@ -6,10 +6,10 @@ All guests support multiple network interfaces.
     network0_type="virtio-net"
     network0_switch="public"
 
-### Custom Mac Address
+### Custom MAC Address
 
 Please note that on first run, all network interfaces are assigned a static
-mac address automatically by `vm-bhyve` if they don't have one. This mac address
+MAC address automatically by `vm-bhyve` if they don't have one. This MAC address
 is then written to the configuration file.
 
     network0_type="virtio-net"
