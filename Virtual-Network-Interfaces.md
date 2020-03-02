@@ -16,6 +16,8 @@ is then written to the configuration file.
     network0_switch="public"
     network0_mac="00:11:22:33:44:55"
 
+The `bhyve` hypervisor only accepts custom MAC addresses starting with `58:9c:fc` and will refuse to boot otherwise (irrespective of the guest OS) without any useful error message.
+
 ### Custom Network Device
 
 By default `vm-bhyve` will create a dynamic tap device for each interface. If you want
