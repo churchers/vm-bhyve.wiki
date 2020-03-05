@@ -54,10 +54,8 @@ On FreeBSD 12, when using vm-bhyve 1.3, it's possible to control CPU topology fo
     cpu_cores=4
     cpu_threads=1
 
-## About NVME Support
-As FreeBSD 12.0R, bhyve supports NVME emulation. For Windows 10 to install/boot from NVME, currently(2019/07/02) you have apply the following
-patch https://github.com/freebsd/freebsd/commit/f04fbdcb9dc721ef70747b8904dec150865a47ef , Otherwise Windows installer will not see the NVME device during installation stage.
-and for the vm-bhyve configure, follow the following options: -
+## About NVMe Support
+As FreeBSD 12.1R, bhyve supports NVMe emulation. and for the vm-bhyve config, follow the following options: -
 
     disk0_type="nvme"
     disk0_name="disk0.img"
@@ -71,8 +69,17 @@ You can even install Guest to physical NVMe Disk without a virtual disk. here is
     cpu=2
     memory=8G
     network0_type="e1000"
-    network0_switch="lan"
+    network0_switch="public"
     utctime="no"
     passthru0="4/0/0"
 
 4/0/0 is a passthru NVMe SSD.
+
+Currently, NVMe boot support Windows 8.1 and latter Windows OS, if you want to boot Windows 7 from NVMe disk, follow the follwing steps:
+
+* using ahci-hd controller to install windows 7 guest just like normal procedure.
+* post installation, attach an extra disk1.img with nvme controller.
+* install the Microsoft nvme patch, which is ```Windows6.1-KB2990941-v3-x64.msu``` and ```Windows6.1-KB3087873-v2-x64.msu```, make sure nvme controller and disk1 appear within windows 7 guest's device manager. 
+* power off guest, modify disk0.img controller from ahci-hd to nvme. delete the extra disk1.img config
+
+now Windows 7 guest will boot from nvme(first time boot will take some time.).  
