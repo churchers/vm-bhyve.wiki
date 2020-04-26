@@ -68,7 +68,7 @@ To fix this issue, i need to create the pool with a different `ashift` argument:
 
 The OmniOSce loader need to be configured to provide serial console output.
 Otherwise you will not be able to access the console via bhyve. Also the
-UEFI-CSM firmware doens't work well with VNC and the OmniOSce loader. So it's
+UEFI-CSM firmware doesn't work well with VNC and the OmniOSce loader. So it's
 required to change the following config in OmniOSce:
 
 The last installer step allow you to get a shell prompt to customize your
