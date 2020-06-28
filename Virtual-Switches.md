@@ -64,3 +64,9 @@ This command assumes you have already created `bridge0` manually. When run `vm-b
 Please see the Wiki page below for details on how to configure NAT.
 
 https://github.com/churchers/vm-bhyve/wiki/NAT-Configuration
+
+### Troubleshooting
+
+If you're unable to remove a virtual switch, check that an appropriate bridge exists for that switch. It should match the format "vm-<switch_name>", or, if the name contains the "-" character, just the bridge identifier "bridge<#>". If this is not the case, you'll need to remove the appropriate configuration for the virtual switch in question, then re-create the switch.
+
+See https://github.com/churchers/vm-bhyve/issues/373 on working around the issue.
