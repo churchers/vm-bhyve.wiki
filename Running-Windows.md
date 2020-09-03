@@ -80,6 +80,6 @@ Currently, NVMe boot support Windows 8.1 and latter Windows OS, if you want to b
 * using ahci-hd controller to install windows 7 guest just like normal procedure.
 * post installation, attach an extra disk1.img with nvme controller.
 * install the Microsoft nvme patch, which is ```Windows6.1-KB2990941-v3-x64.msu``` and ```Windows6.1-KB3087873-v2-x64.msu```, make sure nvme controller and disk1 appear within windows 7 guest's device manager. 
-* power off guest, modify disk0.img controller from ahci-hd to nvme. delete the extra disk1.img config
-
-now Windows 7 guest will boot from nvme(first time boot will take some time.).  
+* power off guest, exchange disk0.img and disk1.img in guest config. boot again.
+* power off guest, remove ahci contorller and disk1.img. left the nvme controller with disk0.img, boot again.
+Now Windows 7 guest device manager will only have the nvme controller. no ahci controller.  
