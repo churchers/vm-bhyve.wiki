@@ -10,7 +10,7 @@ A simple overview of the commands needed to install vm-bhyve and start a FreeBSD
     8. vm switch add public em0
     9. vm iso ftp://ftp.freebsd.org/pub/FreeBSD/releases/ISO-IMAGES/10.3/FreeBSD-10.3-RELEASE-amd64-bootonly.iso
     10. vm create myguest
-    11. vm [-f] install myguest FreeBSD-10.3-RELEASE-amd64-bootonly.iso
+    11. vm install [-f] myguest FreeBSD-10.3-RELEASE-amd64-bootonly.iso
     12. vm console myguest
 
 **Line 1**  
