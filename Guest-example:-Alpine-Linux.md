@@ -18,7 +18,7 @@ sysctl net.link.bridge.pfil_member=0
 ```
 In my case, the first two are set automatically (probably by vm-bhyve), so I only need to set the last two.
 Note that this applies if you're using `ipfw`/`firewall` as firewall; other settings may apply if you're using `pf`.
-Got this from [freebsd forum](https://forums.freebsd.org/threads/bhyve-and-firewall-on-host.75089/).
+Got this from [FreeBSD forum](https://forums.freebsd.org/threads/bhyve-and-firewall-on-host.75089/).
 
 To set this at boot time, append needed values to your `/etc/sysctl.conf`, but omit the `sysctl ` part. So in my case, I add this:
 
