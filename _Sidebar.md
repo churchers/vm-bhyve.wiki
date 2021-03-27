@@ -17,6 +17,7 @@
   - [Grub Configuration](https://github.com/churchers/vm-bhyve/wiki/Configuring-Grub-Guests)
   - [Running Windows](https://github.com/churchers/vm-bhyve/wiki/Running-Windows)
   - [Running OmniOS](https://github.com/churchers/vm-bhyve/wiki/Running-OmniOS)
+  - [Running Linux](https://github.com/churchers/vm-bhyve/wiki/Guest-example:-Alpine-Linux)
   - [UEFI Graphics (VNC)](https://github.com/churchers/vm-bhyve/wiki/UEFI-Graphics-(VNC))
   - [Info Output Explained](https://github.com/churchers/vm-bhyve/wiki/Info-Output-Explained)
   - [Serial Console Output with the UEFI](https://github.com/churchers/vm-bhyve/wiki/Serial-Console-Output-with-the-UEFI-loader)
