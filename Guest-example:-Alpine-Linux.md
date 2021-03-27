@@ -2,7 +2,7 @@ It took me a little while to figure out how to do this, so in case it helps anyo
 
 First follow the instructions on https://github.com/churchers/vm-bhyve.
 
-All commands must be run as root, so eiter log in as root or run `su` initially.
+All commands must be run as root, so either log in as root or run `su` initially.
 
 If you have lagg (network failover) set up, use e.g. `lagg0` as interface:
 `vm switch add public lagg0`
@@ -31,7 +31,7 @@ net.link.bridge.pfil_member=0
 Then, in order to be able to install/run alpine linux, create a vm with template `alpine`:
 `vm create -t alpine -s 5G alpine`
 
-This will fail to run, but allows you to run grub command line. From there, you can determine the actual name of the linux kernel provided with your chosen alpine iso; name differs between distrubutions. The template provided with `vm-bhyve` uses `vmlinuz-vanilla` and `initramfs-vanilla`; this is the bit that is distribution-specific.
+This will fail to run, but allows you to run grub command line. From there, you can determine the actual name of the linux kernel provided with your chosen alpine iso; name differs between distributions. The template provided with `vm-bhyve` uses `vmlinuz-vanilla` and `initramfs-vanilla`; this is the bit that is distribution-specific.
 
 Still, start the installation, e.g.:
 `vm install alpine alpine-virt-3.13.2-x86_64.iso`
@@ -66,4 +66,4 @@ Next, if you ran `vm config alpine` you simply re-run:
 `vm install alpine alpine-virt-3.13.2-x86_64.iso` followed by `vm console alpine`
 or if you created a new template, you create a new `vm` and then run the install on that.
 
-Login with `root` as username (no password), and then you'll hopefully notice the system message telling you to run `setup-alpine`. This command is what acctually installs `alpine`. Before this is done, networking won't work.
+Login with `root` as username (no password), and then you'll hopefully notice the system message telling you to run `setup-alpine`. This command is what actually installs `alpine`. Before this is done, networking won't work.
