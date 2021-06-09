@@ -45,3 +45,26 @@ Then add this as an additional disk to your guest configuration file.
     disk1_name="/dev/zvol/path/to/dataset/zvol"
     disk1_type="virtio-blk"
     disk1_dev="custom"
+
+### VirtIO 9p share
+
+This is a configuration example for sharing files/folders with a VM using VirtIO 9p.
+
+First, add the following to the guest configuration file:
+
+    # vm configure myguest
+
+    disk1_type="virtio-9p"
+    disk1_name="sharename=/path/to/share" 
+    disk1_dev="custom"
+
+Optionally, append `,ro` to `disk1_name` to make it read-only.
+
+On a FreeBSD guest, the 9p share can be mounted with the following command:
+
+    # mount -t 9p -o trans=virtio sharename /local/mount/point/of/share
+
+Persistent configuration can be done with fstab(5):
+
+    sharename          /local/mount/point/of/share    9p      trans=virtio,rw 0 0
+
