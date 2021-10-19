@@ -67,4 +67,3 @@ On a FreeBSD guest, the 9p share can be mounted with the following command:
 Persistent configuration can be done with fstab(5):
 
     sharename          /local/mount/point/of/share    9p      trans=virtio,rw 0 0
-
