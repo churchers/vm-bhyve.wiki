@@ -194,7 +194,7 @@ In addition, if you require Ubuntu 14.04, you also need to add the following oth
 
 ### Debian (UEFI)
 
-    uefi="yes"
+    loader="uefi"
     cpu=2
     memory=2G
     network0_type="virtio-net"
