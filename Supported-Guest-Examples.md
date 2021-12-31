@@ -25,9 +25,9 @@ if partition 1 (msdos1/openbsd1) is correct.
 For a full list of the available configuration options, along with a description
 of each, please see the man page or `config.sample` in the sample-templates directory.
 
-### FreeBSD / pfSense
+### FreeBSD / pfSense / MidnightBSD
 
-This configuration file should support all verions of FreeBSD.
+This configuration file should support all verions of FreeBSD and MidnightBSD.
 For pfSense I used the embedded kernel option which seems to work perfectly.
 
     guest="freebsd"
