@@ -19,15 +19,12 @@ vm iso https://downloads.omniosce.org/media/stable/omniosce-r151028b.iso
 vm create omniosce
 ```
 
-It is required to use the `uefi-csm` loader and modify the `start_slot` and
-`install_slot`. OmniOSce also supports the `virtio-net` driver, which provides
+OmniOSce supports the `virtio-net` driver, which provides
 much better performance than the `e1000` one:
 
 ```
-loader="uefi-csm"
-
-install_slot=3
-start_slot=4
+loader="uefi"
+graphics="yes"
 
 network0_type="virtio-net"
 ```
@@ -36,14 +33,18 @@ Start the installation, and follow the instructions based on the installer or on
 the [OmniOSce installation walk-through](https://omniosce.org/setup/freshinstall.html).
 
 ```
-vm install omniosce omniosce-r151028b.iso
+vm install omniosce omnios-r151040g.iso
 ```
 
-Connect to the serial console to follow the installation walk-through:
+Connect to the vnc viewer to follow the installation walk-through on:
 
 ```
-vm console omniosce
+0.0.0.0:5900
 ```
+
+## Fix for failing rpool creation
+When you selected your disk and get to the ZFS Pool options, you need to 
+set the sector size on 4K.
 
 ## Fix for "internal error: Argument out of domain"
 When installing OmniOS with a disk image backed by a file i get
@@ -66,10 +67,7 @@ To fix this issue, i need to create the pool with a different `ashift` argument:
 
 ## Configure serial console in OmniOSce
 
-The OmniOSce loader need to be configured to provide serial console output.
-Otherwise you will not be able to access the console via bhyve. Also the
-UEFI-CSM firmware doesn't work well with VNC and the OmniOSce loader. So it's
-required to change the following config in OmniOSce:
+Since the last release, it is no longer necessary to use the serial console. You can use a vnc viewer via the uefi-loader. However, if you prefer serial console, you can enable it as follows:
 
 The last installer step allow you to get a shell prompt to customize your
 installation, use this menu entry: **Shell (for post-install ops on /mnt**.
