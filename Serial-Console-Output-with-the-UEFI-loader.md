@@ -11,3 +11,16 @@ GRUB_TERMINAL="serial console"
 GRUB_SERIAL_COMMAND="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
 ```
 Now run `update-grub` to activate the new settings. After the next reboot, `vm console <guest>` should output the console content.
+
+## CentOS 7
+
+Following the [sample template](https://github.com/churchers/vm-bhyve/blob/master/sample-templates/centos7.conf) and [Red Hat's official documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-working_with_the_grub_2_boot_loader), open `/etc/default/grub` and update with the following content:
+```
+GRUB_CMDLINE_LINUX_DEFAULT=""
+# Retain previous value (...) add add console config"
+GRUB_CMDLINE_LINUX="... console=tty0 console=ttyS0,115200n8"
+
+GRUB_TERMINAL_OUTPUT="serial console"
+GRUB_SERIAL_COMMAND="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
+```
+Now run `grub2-mkconfig -o /boot/efi/EFI/centos/grub.cfg` to activate the new settings. After the next reboot, `vm console <guest>` should output the console content.
