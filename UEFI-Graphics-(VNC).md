@@ -48,15 +48,15 @@ graphics_res="1600x900"
 ```
 Please note, only the following resolutions are supported at the moment:
 ```
-1920 x 1200
-1920 x 1080
-1600 x 1200
-1600 x 900
-1280 x 1024
-1280 x 720
-1024 x 768
-800 x 600
-640 x 480
+1920x1200
+1920x1080
+1600x1200
+1600x900
+1280x1024
+1280x720
+1024x768
+800x600
+640x480
 ```
 
 The following option will cause bhyve to pause boot until a client connects to the VNC session. This can be useful for guest installs when a key needs to be pressed early in the boot process. By default this is set to `auto`, which causes vm-bhyve to wait on the first boot when run in install mode. Setting this to `no` will cause the guest to never wait, even in install mode.
