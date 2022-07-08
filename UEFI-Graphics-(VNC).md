@@ -11,7 +11,7 @@ We do not support running graphics on any version lower than 11.
 #### Get the latest UEFI firmware
 You can install the UEFI firmware using the `sysutils/uefi-edk2-bhyve` port.
 This has a few big dependencies, so I don't recommend building from ports, but the package
-should make downloading the firmware easy. (`pkg install uefi-edk2-bhyve`)
+should make downloading the firmware easy. (`pkg install uefi-edk2-bhyve`). (UPDATE!!! - `pkg install sysutils/bhyve-firmware` now installs `edk2-bhyve` and `uefi-edk2-bhyve-csm` as dependencies. The above `sysutils/uefi-edk2-bhyve` port has been deleted.)
 
 If you are running vm-bhyve 1.1-p3 or later, just installing the port/package should be enough,
 as we automatically look in the correct place for the firmware. If you're using a previous
