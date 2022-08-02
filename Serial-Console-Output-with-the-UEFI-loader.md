@@ -24,3 +24,14 @@ GRUB_TERMINAL_OUTPUT="serial console"
 GRUB_SERIAL_COMMAND="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
 ```
 Now run `grub2-mkconfig -o /boot/efi/EFI/centos/grub.cfg` to activate the new settings. After the next reboot, `vm console <guest>` should output the console content.
+
+## AlmaLinux 8
+
+Following the [sample template](https://github.com/churchers/vm-bhyve/pull/387) and [Red Hat's official documentation](https://access.redhat.com/articles/7212#config8), perform the following commands as root:
+```
+kernelopts=$(grub2-editenv - list | grep kernelopts)
+grub2-editenv - set "$kernelopts console=tty0 console=ttyS0,115200"
+```
+Note: If are desperate and cannot type in a pipe symbol (`|`) through VNC, type `Alt+124`. See [here](https://www.david-scherfgen.de/loesung-pipe-symbol-in-vnc-tippen/) for reference.
+
+After the next reboot, `vm console <guest>` should output the console content.
