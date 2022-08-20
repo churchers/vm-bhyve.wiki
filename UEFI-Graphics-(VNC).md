@@ -41,7 +41,7 @@ hw.usb.usbhid.enable=1
 usbhid_load="YES"
 ```
 
-On FreeBSD earlier than 13.0 please use https://github.com/wulf7/utouch (port `misc/utouch-kmod`)
+On FreeBSD earlier than 13.0 please use https://github.com/wulf7/utouch (port `misc/utouch-kmod`).
 
 If you want VNC to listen on a specific host IP address, specify the following option:
 ```
