@@ -34,6 +34,15 @@ By default a PS2 mouse is created in the guest. This is the only supported mouse
 xhci_mouse="yes"
 ```
 
+To properly use xhci mouse in FreeBSD guests after 13.0 the hms(4) driver should be used, to enable add this to `/boot/loader.conf`:
+
+```
+hw.usb.usbhid.enable=1
+usbhid_load="YES"
+```
+
+On FreeBSD earlier than 13.0 please use https://github.com/wulf7/utouch (port `misc/utouch-kmod`)
+
 If you want VNC to listen on a specific host IP address, specify the following option:
 ```
 graphics_listen="1.2.3.4"
