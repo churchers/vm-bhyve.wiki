@@ -1,9 +1,7 @@
-If you would prefer to run virtual machines on a tmux session rather than using nmdm/cu, this is now supported in v1.1+
-
-At the moment it requires manually adding the following option to `$vm_dir/.config/system.conf`.
-(This setting defaults to `nmdm`)
+By default `vm-bhyve` uses `cu`/`nmdm` as a console session management tool. If you would prefer to run virtual machines on a `tmux` session instead, this is now supported in v1.1+. All you need to do is to set `console` option in `$vm_dir/.config/system.conf`:
 
 ```
+vm set 
 console="tmux"
 ```
 
