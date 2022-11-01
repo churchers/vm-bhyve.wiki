@@ -12,6 +12,16 @@ GRUB_SERIAL_COMMAND="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=
 ```
 Now run `update-grub` to activate the new settings. After the next reboot, `vm console <guest>` should output the console content.
 
+## Ubuntu 22.04 LTS
+
+Create a file _/etc/default/grub.d/99-bhyve.cfg_ with the following content:
+```
+GRUB_CMDLINE_LINUX="console=tty1 console=ttyS0,115200"
+GRUB_TERMINAL="console serial"
+GRUB_SERIAL_COMMAND="serial --speed=115200"
+```
+Now run `sudo update-grub` to activate the new settings. After the next reboot, `vm console <guest>` should output the console content.
+
 ## CentOS 7
 
 Following the [sample template](https://github.com/churchers/vm-bhyve/blob/master/sample-templates/centos7.conf) and [Red Hat's official documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-working_with_the_grub_2_boot_loader), open `/etc/default/grub` and update with the following content:
