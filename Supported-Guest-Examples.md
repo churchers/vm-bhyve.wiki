@@ -218,7 +218,7 @@ OPTS of disk sector size is required otherwise installer will printout error mes
     grub_install2="boot"
 
 ### RouterOS(CHR)
-As of [this discussion](https://forum.mikrotik.com/viewtopic.php?t=135648), We can run CHR version of RouterOS within bhyve.  
+As of [this discussion](https://forum.mikrotik.com/viewtopic.php?t=135648), We can run CHR version of RouterOS 6.x within bhyve.  
 Below is a config example.
 
     loader="grub"
@@ -230,6 +230,8 @@ Below is a config example.
     disk0_name="chr-6.44.5.img"
     grub_run0="linux /boot/vmlinuz-64 crashkernel=16M"
     grub_run1="initrd /boot/initrd.rgz"
+
+Through some modifications to be made to the image downloaded from the MikroTik website, it is possible to properly run CHR based on RouterOS 7.x using the [instructions provided on this tutorial](https://it-notes.dragas.net/2023/03/21/creating-a-mikrotik-chr-routeros-7-bhyve-vm-in-freebsd-2/).
 
 ### Gentoo
 Using /boot instead of /isolinux on this ticket https://github.com/churchers/vm-bhyve/issues/186
