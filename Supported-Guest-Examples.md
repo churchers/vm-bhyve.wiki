@@ -206,6 +206,7 @@ In addition, if you require Ubuntu 14.04, you also need to add the following oth
     xhci_mouse="yes"
     graphics_res="1024x768"
     graphics_wait="yes"
+    uefi_vars="yes"
 
 ### VyOS
 
