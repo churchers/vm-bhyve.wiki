@@ -115,7 +115,7 @@ graphics="yes"
 xhci_mouse="yes"
 graphics_res="1920x1080"
 ```
-Notes:
+Notes on OpenBSD UEFI:
 
 - Installer will select the wrong root disk by default. Make sure you select the correct one (sd1).
 - After installation completes `vm poweroff openbsd-vm` otherwise VM reboots into install disk.
