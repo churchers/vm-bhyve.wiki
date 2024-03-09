@@ -21,6 +21,7 @@
   - [UEFI Graphics (VNC)](https://github.com/churchers/vm-bhyve/wiki/UEFI-Graphics-(VNC))
   - [Info Output Explained](https://github.com/churchers/vm-bhyve/wiki/Info-Output-Explained)
   - [Serial Console Output with the UEFI](https://github.com/churchers/vm-bhyve/wiki/Serial-Console-Output-with-the-UEFI-loader)
+  - [VM migration](https://github.com/churchers/vm-bhyve/wiki/VM-Migration)
 
 **Development**
   - [Code Layout](https://github.com/churchers/vm-bhyve/wiki/Code-Layout)
