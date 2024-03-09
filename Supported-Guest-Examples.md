@@ -98,6 +98,31 @@ To get up and running run the following commands:
     mv resflash-amd64-com0-115200-20171202_1952.img disk0.img
     vm -f start resflash-vm
 
+### OpenBSD (UEFI)
+Template to install OpenBSD in UEFI mode and VNC.
+
+```
+loader="uefi"
+uefi_vars="yes"
+cpu=4
+memory=8G
+network0_type="virtio-net"
+network0_switch="public"
+disk0_type="virtio-blk"
+disk0_name="disk0.img"
+bhyve_options="-w"
+graphics="yes"
+xhci_mouse="yes"
+graphics_res="1920x1080"
+```
+Notes:
+
+- Installer will select the wrong root disk by default. Make sure you select the correct one (sd1).
+- After installation completes `vm poweroff openbsd-vm` otherwise VM reboots into install disk.
+- Install disk needs to be install74.img and not an `.iso` disk.
+- `sudo vm iso https://cdn.openbsd.org/pub/OpenBSD/7.4/amd64/install74.img`
+
+
 ### Alpine Linux
 A tricky thing about Alpine is that the files on the install CD are named with a different suffix for each Alpine flavor.  The base names are `vmlinuz-[suffix]` and `initramfs-[suffix]`. Adjust your vm `.conf` file accordingly:
 
