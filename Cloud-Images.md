@@ -26,12 +26,12 @@ pkg install cdrkit-genisoimage
 Example:
 
 ```sh
-# vm create -t linux -i xenial-server-cloudimg-amd64-uefi1.img -C -k ~/.ssh/id_rsa.pub cloud-init-ubuntu
-# vm start cloud-init-ubuntu
+vm create -t linux -i xenial-server-cloudimg-amd64-uefi1.img -C -k ~/.ssh/id_rsa.pub cloud-init-ubuntu
+vm start cloud-init-ubuntu
 Starting cloud-init-ubuntu
 * found guest in /zroot/vm/cloud-init-ubuntu
 * booting...
-# ssh ubuntu@192.168.0.91
+ssh ubuntu@192.168.0.91
 The authenticity of host '192.168.0.91 (192.168.0.91)' can't be established.
 ECDSA key fingerprint is SHA256:6s9uReyhsIXRv0dVRcBCKMHtY0kDYRV7zbM7ot6u604.
 No matching host key fingerprint found in DNS.
