@@ -26,7 +26,7 @@ pkg install cdrkit-genisoimage
 Example:
 
 ```sh
-vm create -t linux -i xenial-server-cloudimg-amd64-uefi1.img -C -k ~/.ssh/id_rsa.pub cloud-init-ubuntu
+vm create -t ubuntu-cloud -i xenial-server-cloudimg-amd64-uefi1.img -C -k ~/.ssh/id_rsa.pub cloud-init-ubuntu
 vm start cloud-init-ubuntu
 Starting cloud-init-ubuntu
 * found guest in /zroot/vm/cloud-init-ubuntu
@@ -38,4 +38,24 @@ No matching host key fingerprint found in DNS.
 Are you sure you want to continue connecting (yes/no)? yes
 Warning: Permanently added '192.168.0.91' (ECDSA) to the list of known hosts.
 Welcome to Ubuntu 16.04.5 LTS (GNU/Linux 4.4.0-141-generic x86_64)
+```
+
+## Ubuntu cloud sample conf file
+
+```sh
+# ➜  .templates cat ubuntu-cloud.conf
+loader="uefi"
+uefi_vars="yes"
+cpu=4
+memory=4096M
+network0_type="virtio-net"
+network0_switch="public"
+graphics="yes"
+xhci_mouse="yes"
+graphics_res="1600x900"
+zfs_zvol_opts="volblocksize=128k"
+disk0_name="disk0"
+disk0_dev="sparse-zvol"
+disk0_type="virtio-blk"
+
 ```
