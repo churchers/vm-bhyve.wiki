@@ -26,6 +26,7 @@ pkg install cdrkit-genisoimage
 Example:
 
 ```sh
+vm img https://cloud-images.ubuntu.com/focal/current/focal-server-cloudimg-amd64.img
 vm create -t ubuntu-cloud -i xenial-server-cloudimg-amd64-uefi1.img -C -k ~/.ssh/id_rsa.pub cloud-init-ubuntu
 vm start cloud-init-ubuntu
 Starting cloud-init-ubuntu
