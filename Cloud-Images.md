@@ -26,11 +26,11 @@ pkg install cdrkit-genisoimage
 Example:
 
 ```sh
-vm img https://cloud-images.ubuntu.com/focal/current/focal-server-cloudimg-amd64.img
-vm create -t ubuntu-cloud -i xenial-server-cloudimg-amd64-uefi1.img -C -k ~/.ssh/id_rsa.pub cloud-init-ubuntu
-vm start cloud-init-ubuntu
-Starting cloud-init-ubuntu
-* found guest in /zroot/vm/cloud-init-ubuntu
+vm img https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
+vm create -t ubuntu-cloud -i noble-server-cloudimg-amd64.img -C -k ~/.ssh/id_rsa.pub ubuntu-server
+vm start ubuntu-server
+Starting ubuntu-server
+* found guest in /zroot/vm/ubuntu-server
 * booting...
 ssh ubuntu@192.168.0.91
 The authenticity of host '192.168.0.91 (192.168.0.91)' can't be established.
@@ -38,7 +38,7 @@ ECDSA key fingerprint is SHA256:6s9uReyhsIXRv0dVRcBCKMHtY0kDYRV7zbM7ot6u604.
 No matching host key fingerprint found in DNS.
 Are you sure you want to continue connecting (yes/no)? yes
 Warning: Permanently added '192.168.0.91' (ECDSA) to the list of known hosts.
-Welcome to Ubuntu 16.04.5 LTS (GNU/Linux 4.4.0-141-generic x86_64)
+Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-45-generic x86_64)
 ```
 
 ## Ubuntu cloud sample conf file
