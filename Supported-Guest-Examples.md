@@ -115,12 +115,28 @@ graphics="yes"
 xhci_mouse="yes"
 graphics_res="1920x1080"
 ```
+ZVOL
+```
+loader="uefi"
+cpu=4
+memory=4G
+network0_type="virtio-net"
+network0_switch="public"
+disk0_name="disk0"
+disk0_type="virtio-blk"
+disk0_dev="sparse-zvol"
+disk0_size="1T"
+#bhyve_options="-w"
+graphics="yes"
+xhci_mouse="yes"
+graphics_res="1920x1080"
+```
 Notes on OpenBSD UEFI:
 
 - Installer will select the wrong root disk by default. Make sure you select the correct one (sd1).
 - After installation completes `vm poweroff openbsd-vm` otherwise VM reboots into install disk.
-- Install disk needs to be install74.img and not an `.iso` disk.
-- `sudo vm iso https://cdn.openbsd.org/pub/OpenBSD/7.4/amd64/install74.img`
+- For UEFI, install disk needs to be `.img` and not an `.iso` disk.
+- `sudo vm iso https://cdn.openbsd.org/pub/OpenBSD/7.6/amd64/install76.img`
 
 
 ### Alpine Linux
