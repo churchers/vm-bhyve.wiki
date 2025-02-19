@@ -314,3 +314,29 @@ after startup vm, you can access console by ```vm console VM```
     network0_switch="public"
     disk0_type="ahci-hd"
     disk0_name="openwrt-19.07.1-x86-64-combined-ext4.img"
+
+### OpenWRT UEFI
+Below config runs with `uefi`, `virtio` drivers and an extra `switch` for LAN.
+- Create the extra switch via `sudo vm switch create openwrt`.
+
+Config file has `network1` switch as `public` is because OpenWRT will use `eth1` for WAN automatically with DHCP.
+
+OpenWRT will also set the LAN subnet to `192.168.1.0/24` automatically and that will cause problems with the Routing table if the WAN subnet is the same. So LAN subnet needs to be changed.
+
+- Download the x86/64 ext4 efi image. Deflate it with gzip and then copy it over to VM directory and rename it to `disk0.img` to overwrite the created `disk0.img`.
+
+`sudo vm iso https://downloads.openwrt.org/releases/24.10.0/targets/x86/64/openwrt-24.10.0-x86-64-generic-ext4-combined-efi.img.gz`
+
+    loader="uefi"
+    graphics="yes"
+    xhci_mouse="yes"
+    graphics_res="1920x1080"
+    cpu=2
+    memory=512M
+    disk0_type="virtio-blk"
+    disk0_name="disk0.img"
+    debug="yes"
+    network0_type="virtio-net"
+    network0_switch="openwrt"
+    network1_type="virtio-net"
+    network1_switch="public"
