@@ -233,7 +233,7 @@ In addition, if you require Ubuntu 14.04, you also need to add the following oth
     grub_run_dir="/grub"
     grub_run_file="grub.cfg"
 
-### Debian (UEFI)
+### Debian UEFI
 
     loader="uefi"
     cpu=2
@@ -248,6 +248,24 @@ In addition, if you require Ubuntu 14.04, you also need to add the following oth
     graphics_res="1024x768"
     graphics_wait="yes"
     uefi_vars="yes"
+
+### Ubuntu UEFI
+
+Similar to Debian. Doesn't use efivars. Uses zvol.
+
+    loader="uefi"
+    cpu=4
+    memory=8G
+    network0_type="virtio-net"
+    network0_switch="public"
+    graphics="yes"
+    xhci_mouse="yes"
+    graphics_res="1920x1080"
+    zfs_zvol_opts="volblocksize=128k"
+    disk0_name="disk0"
+    disk0_dev="sparse-zvol"
+    disk0_type="virtio-blk"
+    disk0_size="1T"
 
 ### VyOS
 
