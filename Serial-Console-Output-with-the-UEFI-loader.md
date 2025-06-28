@@ -42,6 +42,6 @@ Following the [sample template](https://github.com/churchers/vm-bhyve/pull/387) 
 kernelopts=$(grub2-editenv - list | grep kernelopts)
 grub2-editenv - set "$kernelopts console=tty0 console=ttyS0,115200"
 ```
-Note: If are desperate and cannot type in a pipe symbol (`|`) through VNC, type `Alt+124`. See [here](https://www.david-scherfgen.de/loesung-pipe-symbol-in-vnc-tippen/) for reference.
+Note: If you are desperate and cannot type in a pipe symbol (`|`) through VNC, type `Alt+124`. See [here](https://www.david-scherfgen.de/loesung-pipe-symbol-in-vnc-tippen/) for reference.
 
 After the next reboot, `vm console <guest>` should output the console content.
