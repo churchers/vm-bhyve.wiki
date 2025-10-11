@@ -1,5 +1,5 @@
 Below is an example of a full template for running a FreeBSD guest.
-See the [Supported Guest Examples](https://github.com/churchers/vm-bhyve/wiki/Guest-Templates) page for examples of configurations for other operating systems.
+See the [[Supported Guest Examples](https://github.com/churchers/vm-bhyve/wiki/Guest-Templates)](https://github.com/churchers/vm-bhyve/wiki/Supported-Guest-Examples) page for examples of configurations for other operating systems.
 
 All templates are stored inside `$vm_dir/.templates` and should be called `[my-template-name].conf`. You can create as many templates as you like, and specify them in the create command as follows:
 
