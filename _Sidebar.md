@@ -23,6 +23,7 @@
   - [Serial Console Output with the UEFI](https://github.com/churchers/vm-bhyve/wiki/Serial-Console-Output-with-the-UEFI-loader)
   - [VM migration](https://github.com/churchers/vm-bhyve/wiki/VM-Migration)
   - [Cloud Images](https://github.com/churchers/vm-bhyve/wiki/cloud-images)
+  - [Command Reference](https://github.com/churchers/vm-bhyve/wiki/Command-Reference)
 
 **Development**
   - [Code Layout](https://github.com/churchers/vm-bhyve/wiki/Code-Layout)
